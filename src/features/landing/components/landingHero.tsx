@@ -8,7 +8,7 @@ import ParticleFieldLazy from "@/shared/components/ParticleFieldLazy";
 import { PARTICLE_THEME } from "@/shared/components/ParticleField";
 
 // 7. Static Data
-import heroPhoto from "@/shared/styles/guehi.webp";
+import heroPhoto from "@/shared/assets/guey.webp";
 
 export default function LandingHero() {
   const { t } = useTranslation("common");
@@ -89,13 +89,13 @@ export default function LandingHero() {
         </div>
 
         {/* Photo panel */}
-        <div className="relative min-h-screen bg-neutral-950">
+        <div className="relative min-h-screen bg-white">
           <Image
             src={heroPhoto}
             alt="Dzikri Alan"
             fill
             priority
-            className="object-cover mix-blend-lighten"
+            className="object-cover"
           />
         </div>
       </div>
