@@ -11,13 +11,13 @@
   "hero": {
     "badge": "Tersedia untuk bekerja",
     "title": "Menciptakan pengalaman cepat, dibangun untuk berkembang",
-    "subtitle": "Fullstack Developer dengan pengalaman 3 tahun membangun antarmuka yang skalabel, performan, dan mudah dirawat untuk berbagai produk digital end-to-end.",
+    "subtitle": "Fullstack Developer dengan pengalaman lebih dari 3 tahun membangun antarmuka yang skalabel, performan, dan mudah dirawat untuk berbagai produk digital end-to-end.",
     "cta": "Selengkapnya",
     "findMe": "Temukan saya di",
     "and": "dan",
     "download": "Unduh",
     "resume": "Dzikri-Alan-Fullstack-Developer",
-    "resumeSize": "(PDF 159kb)"
+    "resumeSize": "(PDF 71kb)"
   },
   "overview": {
     "introTitle": "Fullstack Developer berpengalaman membawa produk dari konsep hingga peluncuran.",
@@ -38,11 +38,19 @@
     "experience": [
       {
         "role": "Fullstack Developer",
-        "description": "Merancang arsitektur frontend yang skalabel dengan Vue dan TypeScript di 3 produk sekaligus mengembangkan fitur AI full-stack menggunakan Express dan MySQL, mencakup chat real-time, sistem fact-checking, REST API yang terstandardisasi, serta pembuatan API otomatis yang memangkas waktu pengembangan hingga 40%."
+        "description": "Mengembangkan EasyAccounting, platform akuntansi berbasis AI (Next.js, TypeScript, PostgreSQL) dengan asisten AI di web chat dan WhatsApp yang mencatat transaksi dari chat, voice note, Excel, PDF, dan foto struk. Mengintegrasikan WhatsApp lewat webhook GOWA, menekan biaya AI sekitar 85% dengan migrasi dari Claude ke DeepSeek disertai pemantauan token per pengguna, membangun Pixel (Next.js, Firebase), melakukan deploy dengan Coolify dan Docker, serta pengujian dengan Vitest dan Playwright."
+      },
+      {
+        "role": "Fullstack Developer",
+        "description": "Merancang arsitektur frontend yang skalabel dengan Vue dan TypeScript di 3 produk sekaligus membangun layanan backend Express.js dan MySQL untuk fitur AI Chat dan Fact Checking, dari database sampai antarmuka. Menstandarkan kontrak respons API, membangun chat real-time dengan streaming SSE/WebSocket yang tahan koneksi tidak stabil, visualisasi geospasial dengan Tegola dan Mapbox GL JS, pembuatan API otomatis yang memangkas waktu pengembangan hingga 40%, serta memimpin sesi mentoring teknis."
       },
       {
         "role": "Fullstack Developer",
         "description": "Mengembangkan dan memelihara aplikasi web full-stack di berbagai proyek klien menggunakan Vue.js, Laravel, CodeIgniter, dan MySQL. Menerapkan arsitektur frontend berbasis komponen dengan Element Plus sekaligus mengerjakan fitur backend, integrasi database, dan peningkatan pada aplikasi produksi seperti LSP Exam System, Cost Control App, dan Village Website. Berkolaborasi langsung dengan klien untuk menggali kebutuhan, mempresentasikan progres, dan memastikan solusi selaras dengan kebutuhan bisnis."
+      },
+      {
+        "role": "Fullstack Developer",
+        "description": "Mengembangkan MasmasIT, ekosistem komunitas, talent, dan agency untuk praktisi IT Indonesia (Next.js 14, TypeScript, Supabase); FindUSpark, website pengelolaan event dan bracket turnamen (React 19, Vite, Tailwind CSS v4, Supabase Edge Functions); serta Casetudy, platform kurasi studi kasus Product & Design (Next.js, Prisma). Menerapkan konvensi kode FECODE/BECODE untuk banyak kontributor dan berkoordinasi soal kebutuhan fitur serta review pull request dengan anggota komunitas."
       }
     ],
     "projects": [
@@ -104,7 +112,7 @@
       },
       {
         "question": "Apakah Anda bekerja remote atau on-site?",
-        "answer": "Saya berdomisili di Bandung, Jawa Barat, dan bekerja remote dengan tim maupun klien lintas zona waktu — sudah saya lakukan selama 3 tahun di Kazee Digital Indonesia dan Surya Microsystems, berkolaborasi secara async dengan tim lintas fungsi."
+        "answer": "Saya berdomisili di Bandung, Jawa Barat, dan bekerja remote dengan tim maupun klien lintas zona waktu — sudah saya lakukan selama lebih dari 3 tahun di Aixel Inovasi Inteligensia, Kazee Digital Indonesia, dan Surya Microsystems, berkolaborasi secara async dengan tim lintas fungsi."
       },
       {
         "question": "Apa tech stack dan tools yang Anda gunakan?",

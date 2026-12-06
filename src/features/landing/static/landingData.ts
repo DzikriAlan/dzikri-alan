@@ -35,6 +35,13 @@ export const landingSkills = [
 // localized via i18n `work.experience` (same order).
 export const landingExperience = [
   {
+    period: "2026 — Present",
+    company: "Aixel Inovasi Inteligensia",
+    logo: "/experience/aixel-logo.webp",
+    image: "/experience/aixel-activity.webp",
+    current: true,
+  },
+  {
     period: "2023 — Present",
     company: "Kazee Digital Indonesia",
     logo: "/experience/kazee-logo.webp",
@@ -47,6 +54,13 @@ export const landingExperience = [
     logo: "/experience/surya-logo.webp",
     image: "/experience/surya-activity.webp",
     current: false,
+  },
+  {
+    period: "2026 — Present",
+    company: "Community Projects",
+    logo: "/experience/community-logo.webp",
+    image: "/experience/community-activity.webp",
+    current: true,
   },
 ];
 
