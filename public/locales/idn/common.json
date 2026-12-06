@@ -68,10 +68,6 @@
       },
       {
         "category": "Platform AI",
-        "description": "Platform agen AI production-grade yang mengubah pengetahuan tim menjadi agen AI untuk dukungan dan otomatisasi alur kerja, dengan chat real-time melalui SSE dan WebSockets."
-      },
-      {
-        "category": "Platform AI",
         "description": "Berkontribusi dalam perencanaan arsitektur desain dan integrasi chatbot untuk menganalisis data setiap widget."
       },
       {
@@ -87,14 +83,11 @@
         "description": "Berkontribusi dalam fitur permohonan pengajuan masyarakat untuk pembuatan dokumen pribadi."
       },
       {
-        "category": "Starter Kit",
-        "description": "Starter Next.js 14 siap produksi dengan TypeScript, Tailwind CSS, TanStack Query, Zustand, dan Prisma — dibuat untuk pengembangan fitur yang cepat dengan konvensi arsitektur yang konsisten."
-      },
-      {
         "category": "Konten",
         "description": "Mengumpulkan studi kasus Product & Design berkualitas tinggi agar siapa pun dapat belajar dari pengalaman nyata dengan mudah dan relevan."
       }
-    ]
+    ],
+    "myWorkLabel": "My Work"
   },
   "strategy": {
     "eyebrow": "Strategi",
@@ -108,7 +101,7 @@
     "items": [
       {
         "question": "Proyek seperti apa yang biasa Anda kerjakan?",
-        "answer": "Sebagian besar produk web berbasis AI dan platform full-stack — antarmuka chat AI interaktif, visualisasi data geospasial dan statistik, pencarian semantik, dan tools fact-checking, di samping proyek SaaS produksi seperti Chaplin, Blayer, dan Casetudy."
+        "answer": "Sebagian besar produk web berbasis AI dan platform full-stack — antarmuka chat AI interaktif, visualisasi data geospasial dan statistik, pencarian semantik, dan tools fact-checking, di samping proyek SaaS produksi seperti Casetudy, MasmasIT, dan FindUSpark."
       },
       {
         "question": "Apakah Anda bekerja remote atau on-site?",
@@ -120,7 +113,7 @@
       },
       {
         "question": "Bisakah saya lihat portofolio Anda lebih lanjut?",
-        "answer": "Tentu — lihat bagian Pengalaman & Proyek di atas untuk studi kasus seperti Chaplin, Blayer, Kazee Smartboard, dan LSP Exam System, atau hubungi saya langsung untuk penjelasan yang lebih mendalam."
+        "answer": "Tentu — lihat bagian Pengalaman & Proyek di atas untuk studi kasus seperti Kazee Smartboard, AI Search, dan LSP Exam System, atau hubungi saya langsung untuk penjelasan yang lebih mendalam."
       },
       {
         "question": "Bagaimana cara memulai proyek baru dengan Anda?",

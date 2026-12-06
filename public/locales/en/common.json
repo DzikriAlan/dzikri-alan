@@ -68,10 +68,6 @@
       },
       {
         "category": "AI Platform",
-        "description": "Production-grade AI agent platform that turns a team's knowledge into AI agents for support and workflow automation, with real-time chat via SSE and WebSockets."
-      },
-      {
-        "category": "AI Platform",
         "description": "Contributed to design architecture planning and chatbot integration to analyze each widget's data."
       },
       {
@@ -87,14 +83,11 @@
         "description": "Contributed to the feature for community submission requests for personal document creation."
       },
       {
-        "category": "Starter Kit",
-        "description": "Production-ready Next.js 14 starter with TypeScript, Tailwind CSS, TanStack Query, Zustand, and Prisma — built for rapid feature development with consistent architecture conventions."
-      },
-      {
         "category": "Content",
         "description": "Curates high-quality Product & Design case studies so anyone can learn from real experience easily and relevantly."
       }
-    ]
+    ],
+    "myWorkLabel": "My Work"
   },
   "strategy": {
     "eyebrow": "Strategy",
@@ -108,7 +101,7 @@
     "items": [
       {
         "question": "What projects do you work on?",
-        "answer": "Mostly AI-driven web products and full-stack platforms — interactive AI chat interfaces, geospatial and statistical data visualization, semantic search, and fact-checking tools, alongside production SaaS work like Chaplin, Blayer, and Casetudy."
+        "answer": "Mostly AI-driven web products and full-stack platforms — interactive AI chat interfaces, geospatial and statistical data visualization, semantic search, and fact-checking tools, alongside production SaaS work like Casetudy, MasmasIT, and FindUSpark."
       },
       {
         "question": "Do you work remotely or on-site?",
@@ -120,7 +113,7 @@
       },
       {
         "question": "Can I see more of your work?",
-        "answer": "Yes — check the Experience & Projects section above for case studies like Chaplin, Blayer, Kazee Smartboard, and the LSP Exam System, or reach out directly for a deeper walkthrough."
+        "answer": "Yes — check the Experience & Projects section above for case studies like Kazee Smartboard, AI Search, and the LSP Exam System, or reach out directly for a deeper walkthrough."
       },
       {
         "question": "How can I start a new project?",

@@ -12,6 +12,7 @@ interface Row {
   description: string;
   tags: string[];
   image: string | StaticImageData;
+  isMyWork: boolean;
 }
 
 interface ExperienceText {
@@ -39,6 +40,7 @@ export default function LandingWork() {
       description: experienceText[index].description,
       tags: [experienceText[index].role],
       image: exp.image,
+      isMyWork: !exp.isCompany,
     })),
     ...landingProjects.map((project, index) => ({
       key: project.title,
@@ -47,6 +49,7 @@ export default function LandingWork() {
       description: projectText[index].description,
       tags: project.tags,
       image: project.image,
+      isMyWork: true,
     })),
   ];
 
@@ -69,9 +72,16 @@ export default function LandingWork() {
               className="sticky mb-6 grid overflow-hidden rounded-2xl border border-surface-border bg-black shadow-card md:grid-cols-2"
             >
               <div className="flex flex-col justify-between gap-6 p-8 sm:p-10 lg:p-12">
-                <p className="font-mono text-sm uppercase tracking-widest text-brand">
-                  {row.category}
-                </p>
+                <div className="flex flex-wrap items-center gap-3">
+                  <p className="font-mono text-sm uppercase tracking-widest text-brand">
+                    {row.category}
+                  </p>
+                  {row.isMyWork && (
+                    <span className="rounded-full border border-brand/40 bg-brand/10 px-3 py-1 font-mono text-xs uppercase tracking-widest text-brand">
+                      {t("work.myWorkLabel")}
+                    </span>
+                  )}
+                </div>
 
                 <div>
                   <p className="text-xl font-semibold text-foreground sm:text-2xl">

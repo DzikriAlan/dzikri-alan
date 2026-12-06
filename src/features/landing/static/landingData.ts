@@ -1,7 +1,5 @@
 import { Star, CheckCircle2, Layers } from "lucide-react";
 
-import blayerPorto from "@/shared/assets/blayer-porto.webp";
-import chaplinPorto from "@/shared/assets/chaplin-porto.webp";
 import abdulhadiAvatar from "@/shared/assets/abdulhadi.webp";
 import farhanmuhammadAvatar from "@/shared/assets/farhanmuhammad.webp";
 
@@ -40,13 +38,15 @@ export const landingExperience = [
     logo: "/experience/aixel-logo.webp",
     image: "/experience/aixel-activity.webp",
     current: true,
+    isCompany: true,
   },
   {
-    period: "2023 — Present",
+    period: "2023",
     company: "Kazee Digital Indonesia",
     logo: "/experience/kazee-logo.webp",
     image: "/experience/kazee-activity.webp",
-    current: true,
+    current: false,
+    isCompany: true,
   },
   {
     period: "2023",
@@ -54,6 +54,7 @@ export const landingExperience = [
     logo: "/experience/surya-logo.webp",
     image: "/experience/surya-activity.webp",
     current: false,
+    isCompany: true,
   },
   {
     period: "2026 — Present",
@@ -61,6 +62,7 @@ export const landingExperience = [
     logo: "/experience/community-logo.webp",
     image: "/experience/community-activity.webp",
     current: true,
+    isCompany: false,
   },
 ];
 
@@ -83,11 +85,6 @@ export const landingProjects = [
     image: "/work/aisearch.webp",
   },
   {
-    title: "Chaplin",
-    tags: ["Next.js", "TypeScript", "TanStack Query", "NextAuth.js"],
-    image: chaplinPorto,
-  },
-  {
     title: "Kazee Smartboard",
     tags: ["Vue.js", "SSE/WebSockets", "Pinia"],
     image: "/work/smartboard.webp",
@@ -106,11 +103,6 @@ export const landingProjects = [
     title: "Sipadatasih",
     tags: ["Vue.js", "JavaScript"],
     image: "/work/lurah.webp",
-  },
-  {
-    title: "Blayer",
-    tags: ["Next.js", "TypeScript", "Prisma", "TanStack Query"],
-    image: blayerPorto,
   },
   {
     title: "Casetudy",
