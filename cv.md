@@ -23,7 +23,7 @@ Managed tasks through briefs in Google Sheets, enabling clients to monitor the p
 Solved problems based on client needs, such as debt and receivable reminders via WhatsApp and automated daily reports sent by a WhatsApp bot to team groups.
 Communicated with clients through requirement discussions, feature demos, and user guides.
 
-PT. Kazee Digital Indonesia - Indonesia	  December 2023 - Present
+PT. Kazee Digital Indonesia - Indonesia	  December 2023 - 2026
 Fullstack Developer
 Designed and implemented scalable frontend architecture using Vue and TypeScript across 3 distinct products and client projects to streamline development workflows and ensure high UI consistency across engineering teams.
 Designed and engineered optimized prompts to automate API generation, reducing development turnaround time by 40% and accelerating integration workflows across frontend teams.
@@ -44,7 +44,7 @@ Led development priorities based on client feedback and business value, successf
 Spearheaded client project demos and system socialization sessions, improving technical clarity and building strong stakeholder alignment.
 Maintained and optimized multiple web-based production applications to secure uninterrupted business continuity, including the LSP Website (Vue.js & Laravel), Cost Control App (CodeIgniter), and Village Website (Laravel).
 
-COMMUNITY PROJECTS	  2026 - Present
+COMMUNITY PROJECTS	  2026
 Fullstack Developer
 Developed MasmasIT, a community, talent, and agency ecosystem for Indonesian IT practitioners (jobs, projects, team building, courses, events, services) built with Next.js 14, TypeScript, and Supabase.
 Developed FindUSpark, a community website for managing events and tournament brackets, built with React 19, Vite, Tailwind CSS v4, and a Supabase Edge Functions backend.

@@ -41,7 +41,7 @@ export const landingExperience = [
     isCompany: true,
   },
   {
-    period: "2023",
+    period: "2023 — 2026",
     company: "Kazee Digital Indonesia",
     logo: "/experience/kazee-logo.webp",
     image: "/experience/kazee-activity.webp",
@@ -57,11 +57,11 @@ export const landingExperience = [
     isCompany: true,
   },
   {
-    period: "2026 — Present",
+    period: "2026",
     company: "Community Projects",
     logo: "/experience/community-logo.webp",
     image: "/experience/community-activity.webp",
-    current: true,
+    current: false,
     isCompany: false,
   },
 ];
