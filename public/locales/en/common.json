@@ -1,4 +1,5 @@
 {
+  "nav": {"home": "Index", "work": "Work", "contact": "Contact", "menu": "Menu"},
   "meta": {
     "title": "DzikriAlan | Fullstack Developer",
     "description": "Dzikri Alan is a Fullstack Developer who builds modern, fast and scalable web applications."
@@ -32,7 +33,7 @@
     "aiCardDescription": "Prompt and context engineering, LLM integration, and AI-driven code generation across chat interfaces, semantic search, and MCP servers."
   },
   "work": {
-    "case": {"view": "View Case Study", "back": "Back", "stack": "Stack", "category": "Category", "next": "Next case study"},
+    "case": {"overview": "Project overview", "explorations": "Explorations", "explorationsText": "Close-ups of the product screen.", "projects": "Projects", "view": "View Case Study", "back": "Back", "stack": "Stack", "category": "Category", "next": "Next case study"},
     "eyebrow": "WORK",
     "title": "Experience & Projects",
     "description": "I've been building full-stack products and platforms, from AI-driven tools to production systems, as a solo developer or as part of a larger engineering team.",

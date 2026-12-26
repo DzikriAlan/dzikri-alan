@@ -9,7 +9,7 @@ import { useTranslation } from "next-i18next";
 // 5. Import Feature Components
 import Shot from "@/features/landing/components/shot";
 import CursorRing from "@/shared/components/CursorRing";
-import LanguageToggle from "@/shared/components/LanguageToggle";
+import Navbar from "@/shared/components/Navbar";
 
 // 7. Static Data
 import { caseStudies, type ProjectText } from "@/features/landing/static/caseStudies";
@@ -20,7 +20,7 @@ const rise = (delay: number) => ({
   transition: { duration: 0.9, delay, ease: [0.16, 1, 0.3, 1] as const },
 });
 
-const label = "mb-5 font-mono text-xs uppercase tracking-widest text-white/70";
+const label = "mb-3 text-xs uppercase text-white/60";
 
 const CaseStudyPage: NextPage<{ slug: string }> = ({ slug }) => {
   const { t } = useTranslation("common");
@@ -37,32 +37,60 @@ const CaseStudyPage: NextPage<{ slug: string }> = ({ slug }) => {
         <meta name="description" content={text.description} />
       </Head>
       <CursorRing />
-      <LanguageToggle />
+      <Navbar />
       {/* key: restart the entrance animations when moving to the next study. */}
-      <main key={study.slug} style={{ backgroundColor: study.color }} className="min-h-screen text-white">
-        <header className="px-6 pt-8 sm:px-12">
-          <Link href="/#work" className="inline-block rounded-full border border-white/60 px-5 py-2 text-xs uppercase tracking-wide">
-            {t("work.case.back")}
-          </Link>
-          <motion.h1 {...rise(0.1)} className="mt-24 font-serif text-6xl leading-[0.95] sm:text-8xl lg:text-[136px]">
-            {study.title}
-          </motion.h1>
-          <motion.div {...rise(0.25)} className="mt-12 grid gap-10 border-t border-white/25 py-10 md:grid-cols-4">
+      <main key={study.slug} className="min-h-screen overflow-hidden bg-neutral-950 text-neutral-50">
+        <header className="relative mx-auto flex min-h-screen max-w-6xl flex-col justify-between gap-16 px-6 pb-10 pt-32">
+          {/* Slowly turning ring in the project's own colour. */}
+          <div
+            aria-hidden="true"
+            className="absolute left-1/2 top-[38%] -ml-[30vmin] -mt-[30vmin] size-[60vmin] animate-[spin_14s_linear_infinite] rounded-full blur-[2px] motion-reduce:animate-none"
+            style={{
+              background: `conic-gradient(from 0deg, ${study.color}, #f0d9d6, ${study.color}, #121212, ${study.color})`,
+              mask: "radial-gradient(farthest-side, transparent 62%, #000 64%, #000 96%, transparent)",
+              WebkitMask: "radial-gradient(farthest-side, transparent 62%, #000 64%, #000 96%, transparent)",
+            }}
+          />
+          <h1 className="relative uppercase leading-[0.95]">
+            <motion.span {...rise(0.1)} className="block font-serif text-5xl italic sm:text-7xl">
+              {t("work.case.projects")}/
+            </motion.span>
+            <motion.span {...rise(0.2)} className="block max-w-3xl text-5xl tracking-tight sm:text-7xl">
+              {study.title}
+            </motion.span>
+            <motion.span {...rise(0.35)} className="mt-10 block text-right font-serif text-4xl italic sm:text-6xl">
+              {text.category}
+            </motion.span>
+          </h1>
+          <motion.div {...rise(0.45)} className="relative grid gap-10 md:grid-cols-[1.6fr_1fr_1fr]">
+            <div>
+              <p className={label}>{t("work.case.overview")}</p>
+              <p className="max-w-md text-2xl leading-snug">{text.description}</p>
+            </div>
             <div>
               <p className={label}>{t("work.case.stack")}</p>
-              <ul className="space-y-2">
+              <ul className="leading-snug">
                 {study.tags.map((tag) => (
                   <li key={tag}>{tag}</li>
                 ))}
               </ul>
+              <Link href="/#work" className="mt-8 inline-block rounded-full bg-white/10 px-6 py-3 text-sm transition-colors hover:bg-white/20">
+                {t("work.case.back")}
+              </Link>
             </div>
             <div>
               <p className={label}>{t("work.case.category")}</p>
               <p>{text.category}</p>
             </div>
-            <p className="max-w-2xl text-xl leading-relaxed sm:text-2xl md:col-span-2">{text.description}</p>
           </motion.div>
         </header>
+
+        <section className="py-24">
+          <div className="mx-auto max-w-6xl px-6">
+            <h2 className="text-sm uppercase">{t("work.case.explorations")}</h2>
+            <p className="mt-2 text-sm text-neutral-200">{t("work.case.explorationsText")}</p>
+          </div>
+        </section>
 
         {/* Mosaic built from the product screen and close-ups of it. */}
         <section className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-6 py-20 md:grid-cols-12 md:gap-6">
@@ -77,7 +105,7 @@ const CaseStudyPage: NextPage<{ slug: string }> = ({ slug }) => {
           <Shot src={image} alt={study.title} className="mx-auto aspect-[2/1] max-w-7xl" />
         </section>
 
-        <Link href={`/work/${next.slug}`} style={{ backgroundColor: next.color }} className="group block border-t border-white/25 px-6 py-20 sm:px-12">
+        <Link href={`/work/${next.slug}`} className="group block border-t border-white/25 px-6 py-20 sm:px-12">
           <p className={label}>{t("work.case.next")}</p>
           <p className="font-serif text-5xl transition-transform duration-500 group-hover:translate-x-4 sm:text-8xl">{next.title}</p>
         </Link>

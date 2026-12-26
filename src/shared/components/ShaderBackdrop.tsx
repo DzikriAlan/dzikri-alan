@@ -24,10 +24,10 @@ const fragment = /* glsl */ `
     float line = pow(1.0 - abs(fract(x) - 0.5) * 2.0, 6.0);
     float flow = 0.5 + 0.5 * sin(uv.y * 4.0 - uTime * (0.4 + hash(id)) + hash(id) * 6.28);
     float fade = smoothstep(0.0, 0.7, 1.0 - uv.y);
-    vec3 lime = vec3(0.64, 1.0, 0.07);
-    vec3 teal = vec3(0.05, 0.45, 0.4);
+    vec3 lime = vec3(0.94, 0.85, 0.84);
+    vec3 teal = vec3(0.36, 0.24, 0.3);
     vec3 col = mix(teal, lime, flow) * line * flow * (fade * 0.45 + pull * 0.6);
-    gl_FragColor = vec4(vec3(0.02) + col, 1.0);
+    gl_FragColor = vec4(vec3(0.07) + col * 0.8, 1.0);
   }
 `;
 

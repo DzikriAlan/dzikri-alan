@@ -16,10 +16,10 @@ import { caseStudies, type ProjectText } from "../static/caseStudies";
 export default function LandingProjects() {
   const { t } = useTranslation("common");
   const texts = t("work.projects", { returnObjects: true }) as ProjectText[];
-  const [open, setOpen] = useState(0);
+  const [open, setOpen] = useState(-1);
 
   return (
-    <div className="mt-24 border-b border-white/15">
+    <div onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(-1)} className="mt-24 border-b border-white/15">
       {caseStudies.map((study, index) => {
         const isOpen = open === index;
         return (
@@ -28,9 +28,10 @@ export default function LandingProjects() {
             // Pointer move, not enter: rows shifting under a still cursor must not reopen others.
             onPointerMove={(e) => e.pointerType === "mouse" && setOpen(index)}
             style={{ backgroundColor: isOpen ? study.color : "transparent" }}
-            className="border-t border-white/15 px-6 py-10 transition-colors duration-500 sm:px-12 sm:py-12"
+            className="border-t border-white/15 py-10 transition-colors duration-500 sm:py-12"
           >
-            <div className="grid gap-5 md:grid-cols-3 md:gap-10">
+            <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 xl:px-20">
+            <div className="grid gap-5 md:grid-cols-[1fr_1.5fr_220px] md:gap-10">
               <div className="flex flex-col items-start justify-between gap-6">
                 <h3 className="text-[28px] font-medium leading-snug text-white">
                   <button type="button" aria-expanded={isOpen} onClick={() => setOpen(index)} onFocus={() => setOpen(index)} className="text-left">
@@ -45,7 +46,7 @@ export default function LandingProjects() {
                 )}
               </div>
               <p className="max-w-md text-lg leading-[1.5] text-white">{texts[index].description}</p>
-              <ul className="text-xs font-semibold uppercase leading-[1.7] tracking-[0.03em] text-white md:justify-self-end">
+              <ul className="text-xs font-semibold uppercase leading-[1.7] tracking-[0.03em] text-white">
                 {study.tags.map((tag) => (
                   <li key={tag}>{tag}</li>
                 ))}
@@ -70,6 +71,7 @@ export default function LandingProjects() {
                 </motion.div>
               )}
             </AnimatePresence>
+            </div>
           </article>
         );
       })}

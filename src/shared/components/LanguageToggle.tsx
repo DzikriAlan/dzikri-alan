@@ -23,7 +23,7 @@ export default function LanguageToggle() {
     <div
       role="group"
       aria-label={t("languageToggle.label")}
-      className="fixed right-4 top-4 z-50 flex items-center gap-0.5 rounded-full border border-surface-border bg-neutral-900/80 p-1 backdrop-blur sm:right-6 sm:top-6"
+      className="flex items-center gap-0.5 self-start rounded-full border border-surface-border p-1"
     >
       {LOCALES.map(({ code, key }) => (
         <button

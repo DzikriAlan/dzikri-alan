@@ -20,7 +20,7 @@ export default function LandingFooter() {
   const { t } = useTranslation("common");
 
   return (
-    <footer className="relative overflow-hidden py-24 sm:py-32">
+    <footer id="contact" className="relative overflow-hidden py-24 sm:py-32">
       <ParticleFieldLazy
         {...PARTICLE_THEME}
         density={700}
@@ -35,7 +35,7 @@ export default function LandingFooter() {
           whileInView={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }}
           viewport={{ once: true }}
           transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-5xl text-4xl font-thin leading-[1.05] text-foreground sm:text-6xl lg:text-7xl"
+          className="max-w-5xl text-4xl font-normal leading-[1.05] text-foreground sm:text-6xl lg:text-7xl"
         >
           {t("footer.heading")}
         </motion.h2>

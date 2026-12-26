@@ -23,7 +23,7 @@ export default function LandingHero() {
   return (
     <section ref={ref} id="home" className="relative scroll-mt-28 overflow-hidden">
       <ShaderBackdrop />
-      <motion.div style={{ y, opacity }} className="relative z-10 flex min-h-screen flex-col justify-between gap-12 px-6 py-16 sm:px-10 lg:px-16 lg:py-20 xl:px-24">
+      <motion.div style={{ y, opacity }} className="relative z-10 flex min-h-[100svh] flex-col justify-between gap-[3vh] px-6 pb-6 pt-24 sm:px-10 lg:px-16 xl:px-24">
         <span className="inline-flex items-center gap-2 self-start rounded-full border border-surface-border bg-neutral-900/80 px-4 py-2">
           <span className="relative flex size-2">
             <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-75 motion-reduce:animate-none" />
@@ -33,7 +33,7 @@ export default function LandingHero() {
         </span>
 
         <div>
-          <h1 aria-label={t("hero.title")} className="max-w-6xl text-5xl font-thin leading-[0.95] tracking-tight text-foreground sm:text-7xl lg:text-8xl xl:text-9xl">
+          <h1 aria-label={t("hero.title")} className="max-w-6xl text-[length:clamp(2.25rem,min(9vw,13svh),8rem)] font-normal leading-[0.95] tracking-tight text-foreground">
             {words.map((word, i) => (
               <span key={`${word}-${i}`} aria-hidden="true" className="mr-[0.22em] inline-block overflow-hidden pb-[0.12em] align-bottom">
                 <motion.span
@@ -49,8 +49,8 @@ export default function LandingHero() {
           </h1>
 
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 3, duration: 0.8 }}>
-            <p className="mt-6 max-w-md text-base text-neutral-200 sm:text-lg">{t("hero.subtitle")}</p>
-            <Button asChild className="mt-8 rounded-full">
+            <p className="mt-[2.5vh] max-w-md text-base text-neutral-200">{t("hero.subtitle")}</p>
+            <Button asChild className="mt-[3vh] rounded-full">
               <a href="#overview">{t("hero.cta")}</a>
             </Button>
           </motion.div>

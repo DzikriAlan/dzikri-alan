@@ -45,8 +45,8 @@ const fragment = `
     // Deep water: slow caustic light over a near-black emerald.
     vec2 w = uv * vec2(uAspect, 1.) * 3.;
     float flow = noise(w + vec2(noise(w + uTime * 0.35), noise(w - uTime * 0.25)) * 2.2);
-    vec3 lime = vec3(0.639, 1.0, 0.071);
-    vec3 color = mix(vec3(0.008, 0.035, 0.035), vec3(0.02, 0.19, 0.15), flow * flow);
+    vec3 lime = vec3(0.941, 0.851, 0.839);
+    vec3 color = mix(vec3(0.07, 0.07, 0.072), vec3(0.23, 0.16, 0.19), flow * flow);
     color += lime * pow(flow, 6.) * 0.18;
     color *= 1. - 0.6 * length(vUv - 0.5);
 
@@ -58,7 +58,7 @@ const fragment = `
     }
     color += lime * halo / 8. * written * step(0.001, uWrite) * 0.35;
     float nib = exp(-abs(position - pen) * 22.) * (1. - step(0.999, uWrite));
-    color = mix(color, mix(vec3(0.95, 1., 0.9), lime, nib), ink);
+    color = mix(color, mix(vec3(1., 0.97, 0.96), lime, nib), ink);
     color += lime * wave * 0.5;
 
     float ragged = noise(vUv * vec2(uAspect, 1.) * 9.) * 0.45;

@@ -16,31 +16,31 @@ const config: Config = {
         sans: ["var(--font-sans)", "sans-serif"],
         serif: ["var(--font-serif)", "serif"],
         display: ["var(--font-sans)", "sans-serif"],
-        mono: ["var(--font-jetbrains-mono)", "monospace"],
+        mono: ["var(--font-sans)", "sans-serif"],
       },
 
       colors: {
         // === Brand ===
         brand: {
-          50: "#F6FFE7",
-          100: "#E8FFC2",
-          200: "#D6FF8A",
-          300: "#C2FF4D",
-          400: "#B2FF1F",
-          500: "#A3FF12", // Primary
-          600: "#8DE10C",
-          700: "#6EAF08",
-          800: "#4F7D05",
-          900: "#314E03",
-          DEFAULT: "#A3FF12",
+          50: "#FDF8F7",
+          100: "#FAF0EE",
+          200: "#F6E5E3",
+          300: "#F3DEDB",
+          400: "#E9C9C5",
+          500: "#F0D9D6", // Primary: blush
+          600: "#D4ABA6",
+          700: "#AA7F7A",
+          800: "#7A5753",
+          900: "#4C3432",
+          DEFAULT: "#F0D9D6",
         },
 
         // === Dark Surface ===
         neutral: {
-          950: "#050505",
-          900: "#080808",
-          850: "#0C0C0C",
-          800: "#101010",
+          950: "#121212",
+          900: "#161616",
+          850: "#191919",
+          800: "#1D1D1D",
           700: "#171717",
           600: "#222222",
           500: "#2F2F2F",
@@ -109,7 +109,7 @@ const config: Config = {
         ring: "hsl(var(--ring))",
 
         chart: {
-          1: "#A3FF12",
+          1: "#F0D9D6",
           2: "#6CFF8D",
           3: "#58A6FF",
           4: "#FFC857",
@@ -129,8 +129,8 @@ const config: Config = {
       },
 
       boxShadow: {
-        glow: "0 0 30px rgba(163,255,18,.25)",
-        "glow-lg": "0 0 80px rgba(163,255,18,.35)",
+        glow: "0 0 30px rgba(240,217,214,.25)",
+        "glow-lg": "0 0 80px rgba(240,217,214,.35)",
         card: "0 8px 40px rgba(0,0,0,.35)",
         soft: "0 4px 24px rgba(0,0,0,.25)",
       },
@@ -139,9 +139,9 @@ const config: Config = {
         "grid-dark":
           "linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px)",
         "radial-brand":
-          "radial-gradient(circle at center, rgba(163,255,18,.25) 0%, rgba(163,255,18,.08) 35%, transparent 70%)",
+          "radial-gradient(circle at center, rgba(240,217,214,.25) 0%, rgba(240,217,214,.08) 35%, transparent 70%)",
         "hero-gradient":
-          "radial-gradient(circle at top right, rgba(163,255,18,.22), transparent 45%), radial-gradient(circle at bottom left, rgba(163,255,18,.12), transparent 35%)",
+          "radial-gradient(circle at top right, rgba(240,217,214,.22), transparent 45%), radial-gradient(circle at bottom left, rgba(240,217,214,.12), transparent 35%)",
       },
 
       backgroundSize: {
@@ -158,10 +158,10 @@ const config: Config = {
       keyframes: {
         glow: {
           "0%,100%": {
-            boxShadow: "0 0 15px rgba(163,255,18,.18)",
+            boxShadow: "0 0 15px rgba(240,217,214,.18)",
           },
           "50%": {
-            boxShadow: "0 0 45px rgba(163,255,18,.45)",
+            boxShadow: "0 0 45px rgba(240,217,214,.45)",
           },
         },
 

@@ -14,7 +14,7 @@ import LandingStrategy from "@/features/landing/components/landingStrategy";
 import LandingFaq from "@/features/landing/components/landingFaq";
 import LandingWork from "@/features/landing/components/landingWork";
 import LandingFooter from "@/features/landing/components/landingFooter";
-import LanguageToggle from "@/shared/components/LanguageToggle";
+import Navbar from "@/shared/components/Navbar";
 import { useScrollSpy } from "@/features/landing/hooks/useScrollSpy";
 
 const SECTION_IDS = ["home", "work"];
@@ -33,7 +33,7 @@ const Home: NextPage = () => {
         <Preloader />
         <div aria-hidden="true" className="grain" />
         <CursorRing />
-        <LanguageToggle />
+        <Navbar />
         <LandingHero />
         <LandingMarquee />
         <LandingOverview />
