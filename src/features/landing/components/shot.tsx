@@ -13,11 +13,10 @@ interface ShotProps {
   readonly className?: string;
   /** Play a motion scene instead of the still (AI Search pilot). */
   readonly scene?: Scene;
-  readonly controls?: boolean;
 }
 
 /** A screenshot (or a close-up of one) that wipes into view. */
-export default function Shot({ src, alt = "", zoom = 1, origin = "50% 50%", delay = 0, className = "", scene, controls }: ShotProps) {
+export default function Shot({ src, alt = "", zoom = 1, origin = "50% 50%", delay = 0, className = "", scene }: ShotProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 48, clipPath: "inset(35% 0% 0% 0% round 12px)" }}
@@ -27,7 +26,7 @@ export default function Shot({ src, alt = "", zoom = 1, origin = "50% 50%", dela
       className={`relative overflow-hidden rounded-xl bg-black/30 ${className}`}
     >
       {scene ? (
-        <AiSearchMotion scene={scene} controls={controls} />
+        <AiSearchMotion scene={scene} />
       ) : (
         <div className="absolute inset-0" style={{ transform: `scale(${zoom})`, transformOrigin: origin }}>
           <Image

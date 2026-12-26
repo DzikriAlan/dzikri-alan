@@ -33,7 +33,7 @@ const CaseStudyPage: NextPage<{ slug: string }> = ({ slug }) => {
   const details = t("work.study", { returnObjects: true }) as { context: string; role: string; process: string[]; result: string }[];
   const detail = details[study.index];
   // Pilot: AI Search shows a motion scene in every frame.
-  const scene = (name: Scene) => (study.slug === "ai-search" ? { scene: name, controls: true } : {});
+  const scene = (name: Scene) => (study.slug === "ai-search" ? { scene: name } : {});
 
   return (
     <MotionConfig reducedMotion="user">

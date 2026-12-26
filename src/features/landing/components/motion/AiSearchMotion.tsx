@@ -1,9 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import { useReducedMotion } from "framer-motion";
-import { MousePointer2, Pause, Play, RotateCcw, Search, SendHorizontal, History } from "lucide-react";
+import { MousePointer2, Search, SendHorizontal, History } from "lucide-react";
 
 import s from "./aiSearchMotion.module.css";
 
@@ -17,7 +16,6 @@ const SUGGESTIONS = [
   "Peraturan Karyawan Tetap 2025",
 ];
 
-const control = "flex size-8 items-center justify-center rounded-full bg-neutral-950/60 text-white";
 const delay = (seconds: number) => ({ animationDelay: `${seconds}s` });
 const cursor = (className: string) => <MousePointer2 className={`${s.cursor} ${className}`} fill="#2b3350" color="#fff" />;
 
@@ -139,36 +137,15 @@ const SCENES: Record<Scene, React.ReactNode> = {
 };
 
 /** One looping scene that fills its positioned parent. */
-export default function AiSearchMotion({ scene, controls = false }: { readonly scene: Scene; readonly controls?: boolean }) {
+export default function AiSearchMotion({ scene }: { readonly scene: Scene }) {
   const reduced = useReducedMotion();
-  const [paused, setPaused] = useState(false);
-  const [run, setRun] = useState(0);
 
   if (reduced) return <Image src="/work/aisearch.webp" alt="AI Search" fill sizes="60vw" className="object-cover" />;
 
   return (
-    <div className={`${s.stage} ${paused ? s.paused : ""}`}>
+    <div className={s.stage}>
       <span className={s.glow} aria-hidden="true" />
-      {/* Re-keying restarts every CSS animation from zero. */}
-      <div key={run} aria-hidden="true">{SCENES[scene]}</div>
-      {controls && (
-        <div className="absolute bottom-2 right-2 z-10 flex gap-1">
-          <button
-            type="button"
-            aria-label="Replay animation"
-            onClick={() => {
-              setRun((value) => value + 1);
-              setPaused(false);
-            }}
-            className={control}
-          >
-            <RotateCcw className="size-3.5" />
-          </button>
-          <button type="button" aria-pressed={paused} aria-label={paused ? "Play animation" : "Pause animation"} onClick={() => setPaused((value) => !value)} className={control}>
-            {paused ? <Play className="size-3.5" /> : <Pause className="size-3.5" />}
-          </button>
-        </div>
-      )}
+      <div aria-hidden="true">{SCENES[scene]}</div>
     </div>
   );
 }
