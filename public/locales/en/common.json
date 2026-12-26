@@ -43,7 +43,11 @@
       "back": "Back",
       "stack": "Stack",
       "category": "Category",
-      "next": "Next case study"
+      "next": "Next case study",
+      "context": "Context",
+      "role": "My role",
+      "process": "Process",
+      "result": "Outcome"
     },
     "eyebrow": "WORK",
     "title": "Projects",
@@ -80,6 +84,88 @@
       {
         "category": "Content",
         "description": "Curates high-quality Product & Design case studies so anyone can learn from real experience easily and relevantly."
+      }
+    ],
+    "study": [
+      {
+        "context": "A media intelligence product for keeping track of media coverage.",
+        "role": "I contributed to maintenance such as bug fixing, and to building the media relations sub-feature.",
+        "process": [
+          "Trace each bug back to its cause in the existing Vue.js code.",
+          "Build the media relations sub-feature alongside the current modules, with state in Pinia.",
+          "Check that map views built on Mapbox GL JS keep behaving after the change."
+        ],
+        "result": "The media relations sub-feature was built, and reported bugs were fixed."
+      },
+      {
+        "context": "An AI platform that surfaces the latest trends from news.",
+        "role": "I contributed to the initial development, from the landing page to blog content management.",
+        "process": [
+          "Set up the landing page that introduces the product.",
+          "Build blog content management so articles can be published without code changes.",
+          "Keep the code typed with TypeScript so it stays safe to extend."
+        ],
+        "result": "A landing page and blog content management for the platform."
+      },
+      {
+        "context": "An AI search product that answers questions from multiple data formats.",
+        "role": "I contributed to design architecture planning and AI integration for semantic and contextual search.",
+        "process": [
+          "Plan the interface architecture around one job: ask a question.",
+          "Integrate AI so search works on meaning and context, not only keywords.",
+          "Offer recent and suggested searches so nobody starts from an empty box."
+        ],
+        "result": "An architecture plan and AI integration for semantic and contextual search."
+      },
+      {
+        "context": "A monitoring dashboard with an AI assistant for performance data.",
+        "role": "I contributed to design architecture planning and chatbot integration to analyze each widget's data.",
+        "process": [
+          "Plan how widgets and the chatbot share the same data.",
+          "Integrate the chatbot, streaming replies with SSE or WebSockets.",
+          "Manage dashboard and chat state in Pinia."
+        ],
+        "result": "An architecture plan and a chatbot that analyzes each widget's data."
+      },
+      {
+        "context": "An exam system for a professional certification body.",
+        "role": "I contributed to the creation of many exam forms and to determining the exam application flow.",
+        "process": [
+          "Map the application flow from registration to assessment.",
+          "Build the exam forms on Vue.js.",
+          "Connect the forms to the Laravel backend."
+        ],
+        "result": "Many exam forms and a defined exam application flow."
+      },
+      {
+        "context": "A finance application for keeping costs under control.",
+        "role": "I contributed to website maintenance, including bug fixing and dashboard feature optimization.",
+        "process": [
+          "Reproduce reported issues before changing code.",
+          "Fix them in the Vue.js front end and CodeIgniter backend.",
+          "Optimize dashboard features people use most."
+        ],
+        "result": "Fixed bugs and optimized dashboard features."
+      },
+      {
+        "context": "A government service for residents requesting personal documents.",
+        "role": "I contributed to the feature for community submission requests for personal document creation.",
+        "process": [
+          "Follow how a resident submits a request.",
+          "Build the submission feature in Vue.js.",
+          "Make the request status clear for both residents and officers."
+        ],
+        "result": "A feature for residents to submit requests for personal documents."
+      },
+      {
+        "context": "A collection of Product and Design case studies that anyone can learn from.",
+        "role": "I curate high-quality case studies and build the site so they are easy to read and relevant.",
+        "process": [
+          "Pick case studies worth learning from.",
+          "Structure them so they are quick to scan.",
+          "Build the site with Next.js and Tailwind CSS."
+        ],
+        "result": "A site of curated Product and Design case studies."
       }
     ]
   },
@@ -132,7 +218,7 @@
     "items": [
       {
         "title": "Interfaces",
-        "description": "Fast, maintainable interfaces for end-to-end digital products, from the landing page to the dashboard behind it."
+        "description": "Fast, maintainable interfaces for end-to-end digital products, with UI/UX design and motion graphics that show how each one works."
       },
       {
         "title": "Backend & Data",
@@ -141,10 +227,6 @@
       {
         "title": "AI Applications",
         "description": "Chat interfaces, semantic search and AI-driven workflows, with prompt and context engineering behind them."
-      },
-      {
-        "title": "Real-time & Maps",
-        "description": "Live streaming data and geospatial visualisation for monitoring dashboards."
       }
     ]
   }

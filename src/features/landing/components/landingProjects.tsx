@@ -22,6 +22,8 @@ export default function LandingProjects() {
     <div onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(-1)} className="mt-24 border-b border-white/15">
       {caseStudies.map((study, index) => {
         const isOpen = open === index;
+        // Pilot: AI Search plays motion scenes built from its screenshot.
+        const motionPilot = study.slug === "ai-search";
         return (
           <article
             key={study.slug}
@@ -64,9 +66,9 @@ export default function LandingProjects() {
                   className="overflow-hidden"
                 >
                   <Link href={`/work/${study.slug}`} tabIndex={-1} aria-hidden="true" className="grid gap-5 pt-10 md:grid-cols-[1.85fr_1fr_1fr]">
-                    <Shot src={study.image} delay={0.15} className="aspect-[16/9]" />
-                    <Shot src={study.image} zoom={1.7} origin="0% 0%" delay={0.25} className="hidden aspect-[4/3] md:block" />
-                    <Shot src={study.image} zoom={1.9} origin="50% 65%" delay={0.35} className="hidden aspect-[4/3] md:block" />
+                    <Shot src={study.image} scene={motionPilot ? "flow" : undefined} delay={0.15} className="aspect-[16/9]" />
+                    <Shot src={study.image} scene={motionPilot ? "title" : undefined} zoom={1.7} origin="0% 0%" delay={0.25} className="hidden aspect-[4/3] md:block" />
+                    <Shot src={study.image} scene={motionPilot ? "suggest" : undefined} zoom={1.9} origin="50% 65%" delay={0.35} className="hidden aspect-[4/3] md:block" />
                   </Link>
                 </motion.div>
               )}

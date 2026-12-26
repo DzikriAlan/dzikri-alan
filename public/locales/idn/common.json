@@ -43,7 +43,11 @@
       "back": "Kembali",
       "stack": "Teknologi",
       "category": "Kategori",
-      "next": "Studi kasus berikutnya"
+      "next": "Studi kasus berikutnya",
+      "context": "Konteks",
+      "role": "Peran saya",
+      "process": "Proses",
+      "result": "Hasil"
     },
     "eyebrow": "PENGALAMAN",
     "title": "Proyek",
@@ -80,6 +84,88 @@
       {
         "category": "Konten",
         "description": "Mengumpulkan studi kasus Product & Design berkualitas tinggi agar siapa pun dapat belajar dari pengalaman nyata dengan mudah dan relevan."
+      }
+    ],
+    "study": [
+      {
+        "context": "Produk media intelligence untuk memantau pemberitaan media.",
+        "role": "Saya berkontribusi pada pemeliharaan seperti perbaikan bug, dan pembuatan sub-fitur media relations.",
+        "process": [
+          "Menelusuri tiap bug sampai penyebabnya di kode Vue.js yang ada.",
+          "Membangun sub-fitur media relations berdampingan dengan modul lain, dengan state di Pinia.",
+          "Memastikan tampilan peta berbasis Mapbox GL JS tetap berjalan setelah perubahan."
+        ],
+        "result": "Sub-fitur media relations terbangun, dan bug yang dilaporkan diperbaiki."
+      },
+      {
+        "context": "Platform AI yang menampilkan tren terkini dari berita.",
+        "role": "Saya berkontribusi pada pengembangan awal, dari landing page sampai pengelolaan konten blog.",
+        "process": [
+          "Menyiapkan landing page yang memperkenalkan produk.",
+          "Membangun pengelolaan konten blog supaya artikel terbit tanpa ubah kode.",
+          "Menjaga kode tetap bertipe dengan TypeScript supaya aman dikembangkan."
+        ],
+        "result": "Landing page dan pengelolaan konten blog untuk platform."
+      },
+      {
+        "context": "Produk pencarian AI yang menjawab pertanyaan dari berbagai format data.",
+        "role": "Saya berkontribusi pada perencanaan arsitektur desain dan integrasi AI untuk pencarian semantik dan kontekstual.",
+        "process": [
+          "Merencanakan arsitektur antarmuka di sekitar satu tugas: bertanya.",
+          "Mengintegrasikan AI supaya pencarian memahami makna dan konteks, bukan hanya kata kunci.",
+          "Menyediakan pencarian terakhir dan saran supaya pengguna tidak mulai dari kotak kosong."
+        ],
+        "result": "Rencana arsitektur dan integrasi AI untuk pencarian semantik dan kontekstual."
+      },
+      {
+        "context": "Dashboard monitoring dengan asisten AI untuk data performa.",
+        "role": "Saya berkontribusi pada perencanaan arsitektur desain dan integrasi chatbot untuk menganalisis data tiap widget.",
+        "process": [
+          "Merencanakan bagaimana widget dan chatbot memakai data yang sama.",
+          "Mengintegrasikan chatbot dengan balasan streaming lewat SSE atau WebSocket.",
+          "Mengelola state dashboard dan chat di Pinia."
+        ],
+        "result": "Rencana arsitektur dan chatbot yang menganalisis data tiap widget."
+      },
+      {
+        "context": "Sistem ujian untuk lembaga sertifikasi profesi.",
+        "role": "Saya berkontribusi membuat banyak form ujian dan menentukan alur aplikasi ujian.",
+        "process": [
+          "Memetakan alur dari pendaftaran sampai asesmen.",
+          "Membangun form ujian dengan Vue.js.",
+          "Menghubungkan form ke backend Laravel."
+        ],
+        "result": "Banyak form ujian dan alur aplikasi ujian yang jelas."
+      },
+      {
+        "context": "Aplikasi keuangan untuk mengendalikan biaya.",
+        "role": "Saya berkontribusi pada pemeliharaan website, termasuk perbaikan bug dan optimasi fitur dashboard.",
+        "process": [
+          "Mereproduksi masalah yang dilaporkan sebelum mengubah kode.",
+          "Memperbaikinya di front end Vue.js dan backend CodeIgniter.",
+          "Mengoptimalkan fitur dashboard yang paling sering dipakai."
+        ],
+        "result": "Bug diperbaiki dan fitur dashboard dioptimalkan."
+      },
+      {
+        "context": "Layanan pemerintah untuk warga yang mengajukan dokumen pribadi.",
+        "role": "Saya berkontribusi pada fitur pengajuan warga untuk pembuatan dokumen pribadi.",
+        "process": [
+          "Mengikuti cara warga mengajukan permohonan.",
+          "Membangun fitur pengajuan dengan Vue.js.",
+          "Membuat status permohonan jelas bagi warga dan petugas."
+        ],
+        "result": "Fitur bagi warga untuk mengajukan permohonan dokumen pribadi."
+      },
+      {
+        "context": "Kumpulan studi kasus Product dan Design yang bisa dipelajari siapa saja.",
+        "role": "Saya mengkurasi studi kasus berkualitas dan membangun situsnya supaya mudah dibaca dan relevan.",
+        "process": [
+          "Memilih studi kasus yang layak dipelajari.",
+          "Menyusunnya supaya cepat dipindai.",
+          "Membangun situs dengan Next.js dan Tailwind CSS."
+        ],
+        "result": "Situs berisi studi kasus Product dan Design yang dikurasi."
       }
     ]
   },
@@ -132,7 +218,7 @@
     "items": [
       {
         "title": "Antarmuka",
-        "description": "Antarmuka yang cepat dan mudah dirawat untuk produk digital end-to-end, dari landing page sampai dashboard di belakangnya."
+        "description": "Antarmuka yang cepat dan mudah dirawat untuk produk digital end-to-end, dengan desain UI/UX dan motion graphic yang memperlihatkan cara kerjanya."
       },
       {
         "title": "Backend & Data",
@@ -141,10 +227,6 @@
       {
         "title": "Aplikasi AI",
         "description": "Antarmuka chat, pencarian semantik, dan alur kerja berbasis AI, didukung prompt dan context engineering."
-      },
-      {
-        "title": "Real-time & Peta",
-        "description": "Data streaming langsung dan visualisasi geospasial untuk dashboard monitoring."
       }
     ]
   }

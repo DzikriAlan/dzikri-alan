@@ -8,6 +8,7 @@ import { useTranslation } from "next-i18next";
 
 // 5. Import Feature Components
 import Shot from "@/features/landing/components/shot";
+import type { Scene } from "@/features/landing/components/motion/AiSearchMotion";
 import CursorRing from "@/shared/components/CursorRing";
 import Navbar from "@/shared/components/Navbar";
 
@@ -29,6 +30,10 @@ const CaseStudyPage: NextPage<{ slug: string }> = ({ slug }) => {
   const next = caseStudies[(study.index + 1) % caseStudies.length];
   const text = texts[study.index];
   const { image } = study;
+  const details = t("work.study", { returnObjects: true }) as { context: string; role: string; process: string[]; result: string }[];
+  const detail = details[study.index];
+  // Pilot: AI Search shows a motion scene in every frame.
+  const scene = (name: Scene) => (study.slug === "ai-search" ? { scene: name, controls: true } : {});
 
   return (
     <MotionConfig reducedMotion="user">
@@ -85,6 +90,30 @@ const CaseStudyPage: NextPage<{ slug: string }> = ({ slug }) => {
           </motion.div>
         </header>
 
+        <section className="mx-auto max-w-6xl space-y-px px-6 pt-24">
+          {(["context", "role"] as const).map((key) => (
+            <div key={key} className="grid gap-4 border-t border-white/15 py-10 md:grid-cols-[1fr_2.4fr]">
+              <h2 className="text-xs uppercase text-white/60">{t(`work.case.${key}`)}</h2>
+              <p className="max-w-2xl text-2xl leading-snug">{detail[key]}</p>
+            </div>
+          ))}
+          <div className="grid gap-4 border-t border-white/15 py-10 md:grid-cols-[1fr_2.4fr]">
+            <h2 className="text-xs uppercase text-white/60">{t("work.case.process")}</h2>
+            <ol className="max-w-2xl space-y-6">
+              {detail.process.map((step, i) => (
+                <li key={step} className="flex gap-5 text-lg">
+                  <span className="font-serif text-2xl italic text-brand">0{i + 1}</span>
+                  {step}
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="grid gap-4 border-t border-white/15 py-10 md:grid-cols-[1fr_2.4fr]">
+            <h2 className="text-xs uppercase text-white/60">{t("work.case.result")}</h2>
+            <p className="max-w-2xl text-2xl leading-snug">{detail.result}</p>
+          </div>
+        </section>
+
         <section className="py-24">
           <div className="mx-auto max-w-6xl px-6">
             <h2 className="text-sm uppercase">{t("work.case.explorations")}</h2>
@@ -94,15 +123,15 @@ const CaseStudyPage: NextPage<{ slug: string }> = ({ slug }) => {
 
         {/* Mosaic built from the product screen and close-ups of it. */}
         <section className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-6 py-20 md:grid-cols-12 md:gap-6">
-          <Shot src={image} alt={study.title} className="col-span-2 aspect-[2/1] md:col-span-7 md:col-start-2" />
-          <Shot src={image} zoom={2.2} origin="0% 0%" delay={0.1} className="aspect-square md:col-span-3" />
-          <Shot src={image} zoom={1.8} origin="50% 45%" className="aspect-square md:col-span-4" />
-          <Shot src={image} zoom={1.5} origin="50% 75%" delay={0.1} className="col-span-2 aspect-[16/10] md:col-span-5" />
-          <Shot src={image} zoom={2} origin="50% 60%" delay={0.2} className="col-span-2 aspect-[2/1] md:col-span-3 md:aspect-[3/4]" />
+          <Shot {...scene("flow")} src={image} alt={study.title} className="col-span-2 aspect-[16/9] md:col-span-7 md:col-start-2" />
+          <Shot {...scene("title")} src={image} zoom={2.2} origin="0% 0%" delay={0.1} className="aspect-square md:col-span-3" />
+          <Shot {...scene("type")} src={image} zoom={1.8} origin="50% 45%" className="aspect-square md:col-span-4" />
+          <Shot {...scene("suggest")} src={image} zoom={1.5} origin="50% 75%" delay={0.1} className="col-span-2 aspect-[16/10] md:col-span-5" />
+          <Shot {...scene("send")} src={image} zoom={2} origin="50% 60%" delay={0.2} className="col-span-2 aspect-[2/1] md:col-span-3 md:aspect-[3/4]" />
         </section>
 
         <section className="px-6 pb-24 sm:px-12">
-          <Shot src={image} alt={study.title} className="mx-auto aspect-[2/1] max-w-7xl" />
+          <Shot {...scene("formats")} src={image} alt={study.title} className="mx-auto aspect-[2/1] max-w-7xl" />
         </section>
 
         <Link href={`/work/${next.slug}`} className="group block border-t border-white/25 px-6 py-20 sm:px-12">

@@ -76,10 +76,9 @@ export const landingProjects = [
 
 // Same order as i18n `capabilities.items`; each points at a project that used it.
 export const landingCapabilities = [
-  { tools: ["Vue.js", "Nuxt.js", "React", "Next.js", "TypeScript", "Tailwind CSS"], project: "Trendnow AI", slug: "trendnow-ai", image: "/work/trendnowai.webp" },
+  { tools: ["Vue.js", "Nuxt.js", "React", "Next.js", "TypeScript", "Tailwind CSS", "UI/UX design", "Motion graphics"], project: "Trendnow AI", slug: "trendnow-ai", image: "/work/trendnowai.webp" },
   { tools: ["Node.js", "Express.js", "Laravel", "CodeIgniter", "PostgreSQL", "MySQL", "Docker"], project: "LSP Exam System", slug: "lsp-exam-system", image: "/work/lsp.webp" },
   { tools: ["Prompt engineering", "LLM integration", "Semantic search", "MCP servers"], project: "AI Search", slug: "ai-search", image: "/work/aisearch.webp" },
-  { tools: ["SSE", "WebSockets", "Mapbox GL JS", "Pinia"], project: "Kazee Smartboard", slug: "kazee-smartboard", image: "/work/smartboard.webp" },
 ];
 
 // Quote text lives in the i18n translation files (`testimonials` array,
