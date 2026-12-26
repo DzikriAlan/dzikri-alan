@@ -59,15 +59,7 @@
       },
       {
         "category": "AI Platform",
-        "description": "Contributed to the initial development, from the landing page to blog content management."
-      },
-      {
-        "category": "AI Platform",
         "description": "Contributed to design architecture planning and AI integration for semantic and contextual search."
-      },
-      {
-        "category": "AI Platform",
-        "description": "Contributed to design architecture planning and chatbot integration to analyze each widget's data."
       },
       {
         "category": "Education",
@@ -98,16 +90,6 @@
         "result": "The media relations sub-feature was built, and reported bugs were fixed."
       },
       {
-        "context": "An AI platform that surfaces the latest trends from news.",
-        "role": "I contributed to the initial development, from the landing page to blog content management.",
-        "process": [
-          "Set up the landing page that introduces the product.",
-          "Build blog content management so articles can be published without code changes.",
-          "Keep the code typed with TypeScript so it stays safe to extend."
-        ],
-        "result": "A landing page and blog content management for the platform."
-      },
-      {
         "context": "An AI search product that answers questions from multiple data formats.",
         "role": "I contributed to design architecture planning and AI integration for semantic and contextual search.",
         "process": [
@@ -116,16 +98,6 @@
           "Offer recent and suggested searches so nobody starts from an empty box."
         ],
         "result": "An architecture plan and AI integration for semantic and contextual search."
-      },
-      {
-        "context": "A monitoring dashboard with an AI assistant for performance data.",
-        "role": "I contributed to design architecture planning and chatbot integration to analyze each widget's data.",
-        "process": [
-          "Plan how widgets and the chatbot share the same data.",
-          "Integrate the chatbot, streaming replies with SSE or WebSockets.",
-          "Manage dashboard and chat state in Pinia."
-        ],
-        "result": "An architecture plan and a chatbot that analyzes each widget's data."
       },
       {
         "context": "An exam system for a professional certification body.",
@@ -193,7 +165,7 @@
       },
       {
         "question": "Can I see more of your work?",
-        "answer": "Yes — check the Projects section above for case studies like Kazee Smartboard, AI Search, and the LSP Exam System, or reach out directly for a deeper walkthrough."
+        "answer": "Yes — check the Projects section above for case studies like AI Search, and the LSP Exam System, or reach out directly for a deeper walkthrough."
       },
       {
         "question": "How can I start a new project?",

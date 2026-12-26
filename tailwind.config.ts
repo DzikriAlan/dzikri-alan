@@ -22,17 +22,17 @@ const config: Config = {
       colors: {
         // === Brand ===
         brand: {
-          50: "#FDF8F7",
-          100: "#FAF0EE",
-          200: "#F6E5E3",
-          300: "#F3DEDB",
-          400: "#E9C9C5",
-          500: "#F0D9D6", // Primary: blush
-          600: "#D4ABA6",
-          700: "#AA7F7A",
-          800: "#7A5753",
-          900: "#4C3432",
-          DEFAULT: "#F0D9D6",
+          50: "#FBF6F9",
+          100: "#F6EAF1",
+          200: "#EDD6E3",
+          300: "#DFB9CF",
+          400: "#CF9CBA",
+          500: "#BD8AA5", // Primary: curtain mauve
+          600: "#A66C8D",
+          700: "#7F4F69",
+          800: "#5C3D4D",
+          900: "#3B2731",
+          DEFAULT: "#BD8AA5",
         },
 
         // === Dark Surface ===
@@ -109,7 +109,7 @@ const config: Config = {
         ring: "hsl(var(--ring))",
 
         chart: {
-          1: "#F0D9D6",
+          1: "#BD8AA5",
           2: "#6CFF8D",
           3: "#58A6FF",
           4: "#FFC857",
@@ -129,8 +129,8 @@ const config: Config = {
       },
 
       boxShadow: {
-        glow: "0 0 30px rgba(240,217,214,.25)",
-        "glow-lg": "0 0 80px rgba(240,217,214,.35)",
+        glow: "0 0 30px rgba(189,138,165,.25)",
+        "glow-lg": "0 0 80px rgba(189,138,165,.35)",
         card: "0 8px 40px rgba(0,0,0,.35)",
         soft: "0 4px 24px rgba(0,0,0,.25)",
       },
@@ -139,9 +139,9 @@ const config: Config = {
         "grid-dark":
           "linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px)",
         "radial-brand":
-          "radial-gradient(circle at center, rgba(240,217,214,.25) 0%, rgba(240,217,214,.08) 35%, transparent 70%)",
+          "radial-gradient(circle at center, rgba(189,138,165,.25) 0%, rgba(189,138,165,.08) 35%, transparent 70%)",
         "hero-gradient":
-          "radial-gradient(circle at top right, rgba(240,217,214,.22), transparent 45%), radial-gradient(circle at bottom left, rgba(240,217,214,.12), transparent 35%)",
+          "radial-gradient(circle at top right, rgba(189,138,165,.22), transparent 45%), radial-gradient(circle at bottom left, rgba(189,138,165,.12), transparent 35%)",
       },
 
       backgroundSize: {
@@ -158,10 +158,10 @@ const config: Config = {
       keyframes: {
         glow: {
           "0%,100%": {
-            boxShadow: "0 0 15px rgba(240,217,214,.18)",
+            boxShadow: "0 0 15px rgba(189,138,165,.18)",
           },
           "50%": {
-            boxShadow: "0 0 45px rgba(240,217,214,.45)",
+            boxShadow: "0 0 45px rgba(189,138,165,.45)",
           },
         },
 

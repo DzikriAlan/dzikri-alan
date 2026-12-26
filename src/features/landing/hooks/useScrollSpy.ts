@@ -1,11 +1,11 @@
 import { useEffect } from "react";
 
-import { introDelay } from "@/shared/components/Preloader";
+import { isFirstLoad } from "@/shared/lib/startAtTop";
 
 export function useScrollSpy(sectionIds: string[]) {
   useEffect(() => {
-    // On a full load the preloader keeps the hero in view; only jump on in-app navigation.
-    if (window.location.hash && introDelay() === 0) {
+    // A full load stays on the hero; only jump on in-app navigation.
+    if (window.location.hash && !isFirstLoad()) {
       const target = document.getElementById(window.location.hash.slice(1));
       target?.scrollIntoView({ behavior: "smooth", block: "start" });
     }

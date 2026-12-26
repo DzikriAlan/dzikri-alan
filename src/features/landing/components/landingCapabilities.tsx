@@ -2,7 +2,6 @@
 
 // 1. Import External Library
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { useTranslation } from "next-i18next";
@@ -10,6 +9,9 @@ import { useTranslation } from "next-i18next";
 // 5. Import Reusable Component
 import Reveal from "@/shared/components/Reveal";
 import ShaderBackdrop from "@/shared/components/ShaderBackdrop";
+
+// 6. Feature Components
+import CapabilityMotion from "./motion/CapabilityMotion";
 
 // 7. Static Data
 import { landingCapabilities } from "../static/landingData";
@@ -39,7 +41,7 @@ export default function LandingCapabilities() {
         <ul className="border-b border-white/15">
           {items.map((item, index) => {
             const open = active === index;
-            const { tools, project, image, slug } = landingCapabilities[index];
+            const { tools, scene, project, slug } = landingCapabilities[index];
 
             return (
               <li
@@ -75,13 +77,7 @@ export default function LandingCapabilities() {
                       </div>
                       <Link href={`/work/${slug}`} className="group block">
                         <span className="relative block aspect-video overflow-hidden rounded-xl bg-neutral-950">
-                          <Image
-                            src={image}
-                            alt={project}
-                            fill
-                            sizes="(min-width: 1024px) 40vw, 90vw"
-                            className="object-cover object-top transition-transform duration-700 ease-smooth group-hover:scale-105"
-                          />
+                          {open && <CapabilityMotion capability={scene} />}
                         </span>
                         <span className="mt-3 flex items-center justify-between text-sm font-medium">
                           {project}

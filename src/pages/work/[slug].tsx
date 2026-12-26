@@ -8,7 +8,7 @@ import { useTranslation } from "next-i18next";
 
 // 5. Import Feature Components
 import Shot from "@/features/landing/components/shot";
-import type { Scene } from "@/features/landing/components/motion/AiSearchMotion";
+import type { Scene } from "@/features/landing/components/motion/kit";
 import CursorRing from "@/shared/components/CursorRing";
 import Navbar from "@/shared/components/Navbar";
 
@@ -32,8 +32,7 @@ const CaseStudyPage: NextPage<{ slug: string }> = ({ slug }) => {
   const { image } = study;
   const details = t("work.study", { returnObjects: true }) as { context: string; role: string; process: string[]; result: string }[];
   const detail = details[study.index];
-  // Pilot: AI Search shows a motion scene in every frame.
-  const scene = (name: Scene) => (study.slug === "ai-search" ? { scene: name } : {});
+  const motionScene = (scene: Scene) => ({ slug: study.slug, scene });
 
   return (
     <MotionConfig reducedMotion="user">
@@ -51,7 +50,7 @@ const CaseStudyPage: NextPage<{ slug: string }> = ({ slug }) => {
             aria-hidden="true"
             className="absolute left-1/2 top-[38%] -ml-[30vmin] -mt-[30vmin] size-[60vmin] animate-[spin_14s_linear_infinite] rounded-full blur-[2px] motion-reduce:animate-none"
             style={{
-              background: `conic-gradient(from 0deg, ${study.color}, #f0d9d6, ${study.color}, #121212, ${study.color})`,
+              background: `conic-gradient(from 0deg, ${study.color}, #bd8aa5, ${study.color}, #121212, ${study.color})`,
               mask: "radial-gradient(farthest-side, transparent 62%, #000 64%, #000 96%, transparent)",
               WebkitMask: "radial-gradient(farthest-side, transparent 62%, #000 64%, #000 96%, transparent)",
             }}
@@ -121,17 +120,17 @@ const CaseStudyPage: NextPage<{ slug: string }> = ({ slug }) => {
           </div>
         </section>
 
-        {/* Mosaic built from the product screen and close-ups of it. */}
+        {/* Five motion frames built from the product screen, then the screen itself. */}
         <section className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-6 py-20 md:grid-cols-12 md:gap-6">
-          <Shot {...scene("flow")} src={image} alt={study.title} className="col-span-2 aspect-[16/9] md:col-span-7 md:col-start-2" />
-          <Shot {...scene("title")} src={image} zoom={2.2} origin="0% 0%" delay={0.1} className="aspect-square md:col-span-3" />
-          <Shot {...scene("type")} src={image} zoom={1.8} origin="50% 45%" className="aspect-square md:col-span-4" />
-          <Shot {...scene("suggest")} src={image} zoom={1.5} origin="50% 75%" delay={0.1} className="col-span-2 aspect-[16/10] md:col-span-5" />
-          <Shot {...scene("send")} src={image} zoom={2} origin="50% 60%" delay={0.2} className="col-span-2 aspect-[2/1] md:col-span-3 md:aspect-[3/4]" />
+          <Shot motionScene={motionScene("flow")} src={image} className="col-span-2 aspect-[16/9] md:col-span-7 md:col-start-2" />
+          <Shot motionScene={motionScene("title")} src={image} delay={0.1} className="aspect-square md:col-span-3" />
+          <Shot motionScene={motionScene("focus")} src={image} className="aspect-square md:col-span-4" />
+          <Shot motionScene={motionScene("list")} src={image} delay={0.1} className="col-span-2 aspect-[16/10] md:col-span-5" />
+          <Shot motionScene={motionScene("press")} src={image} delay={0.2} className="col-span-2 aspect-[2/1] md:col-span-3 md:aspect-[3/4]" />
         </section>
 
         <section className="px-6 pb-24 sm:px-12">
-          <Shot {...scene("formats")} src={image} alt={study.title} className="mx-auto aspect-[2/1] max-w-7xl" />
+          <Shot src={image} alt={study.title} origin="50% 0%" className="mx-auto aspect-[20/9] max-w-7xl" />
         </section>
 
         <Link href={`/work/${next.slug}`} className="group block border-t border-white/25 px-6 py-20 sm:px-12">

@@ -8,6 +8,7 @@ import { useTranslation } from "next-i18next";
 
 // 5. Import Reusable Component
 import ShaderBackdrop from "@/shared/components/ShaderBackdrop";
+import Water from "@/shared/components/Water";
 
 // 7. Static Data
 import { landingTestimonials } from "../static/landingData";
@@ -56,7 +57,7 @@ export default function LandingTestimonial() {
       <ShaderBackdrop />
       {/* Fade both edges into the page, so the backdrop has no hard seam. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-neutral-950 via-transparent to-neutral-950" />
-      <div className="relative mx-auto max-w-2xl">
+      <Water className="relative mx-auto max-w-2xl">
           {/* Testimonial carousel */}
           <div className="flex flex-col justify-between rounded-2xl border border-surface-border bg-black p-6 ">
             <div>
@@ -132,7 +133,7 @@ export default function LandingTestimonial() {
               </div>
             </div>
           </div>
-      </div>
+      </Water>
     </section>
   );
 }

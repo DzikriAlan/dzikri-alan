@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { appWithTranslation } from "next-i18next";
 import "@/shared/styles/globals.css";
+import "@/shared/lib/startAtTop";
 import nextI18NextConfig from "../../next-i18next.config";
 
 const sans = Inter_Tight({ subsets: ["latin"], variable: "--font-sans" });

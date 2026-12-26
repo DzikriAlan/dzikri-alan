@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 
-import AiSearchMotion, { type Scene } from "./motion/AiSearchMotion";
+import type { Scene } from "./motion/kit";
+import ProjectMotion from "./motion/ProjectMotion";
 
 interface ShotProps {
   readonly src: string;
@@ -11,12 +12,12 @@ interface ShotProps {
   readonly origin?: string;
   readonly delay?: number;
   readonly className?: string;
-  /** Play a motion scene instead of the still (AI Search pilot). */
-  readonly scene?: Scene;
+  /** Play this project's motion scene instead of the screenshot. */
+  readonly motionScene?: { slug: string; scene: Scene };
 }
 
 /** A screenshot (or a close-up of one) that wipes into view. */
-export default function Shot({ src, alt = "", zoom = 1, origin = "50% 50%", delay = 0, className = "", scene }: ShotProps) {
+export default function Shot({ src, alt = "", zoom = 1, origin = "50% 50%", delay = 0, className = "", motionScene }: ShotProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 48, clipPath: "inset(35% 0% 0% 0% round 12px)" }}
@@ -25,8 +26,8 @@ export default function Shot({ src, alt = "", zoom = 1, origin = "50% 50%", dela
       transition={{ duration: 0.9, delay, ease: [0.16, 1, 0.3, 1] }}
       className={`relative overflow-hidden rounded-xl bg-black/30 ${className}`}
     >
-      {scene ? (
-        <AiSearchMotion scene={scene} />
+      {motionScene ? (
+        <ProjectMotion {...motionScene} still={src} />
       ) : (
         <div className="absolute inset-0" style={{ transform: `scale(${zoom})`, transformOrigin: origin }}>
           <Image

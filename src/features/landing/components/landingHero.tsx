@@ -1,14 +1,14 @@
 "use client";
 
 // 1. Import External Library
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { useTranslation } from "next-i18next";
 
 // 5. Import Reusable Component
-import { introDelay } from "@/shared/components/Preloader";
 import { Button } from "@/components/ui/button";
 import ShaderBackdrop from "@/shared/components/ShaderBackdrop";
+import Water from "@/shared/components/Water";
 
 const link = "text-brand underline underline-offset-4";
 
@@ -19,11 +19,10 @@ export default function LandingHero() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : 180]);
   const opacity = useTransform(scrollYProgress, [0, 0.8], [1, reduced ? 1 : 0]);
-  const [delay] = useState(introDelay);
-  const enter = (offset: number) => ({
-    initial: { opacity: 0, y: 28, filter: "blur(14px)" },
-    animate: { opacity: 1, y: 0, filter: "blur(0px)" },
-    transition: { delay: delay + offset, duration: 1.1, ease: [0.16, 1, 0.3, 1] as const },
+  const enter = (delay: number) => ({
+    initial: { opacity: 0, y: 28 },
+    animate: { opacity: 1, y: 0 },
+    transition: { delay, duration: 1.1, ease: [0.16, 1, 0.3, 1] as const },
   });
 
   return (
@@ -40,11 +39,13 @@ export default function LandingHero() {
         </span>
 
         <div>
-          <motion.h1 {...enter(0.15)} className="max-w-6xl text-[length:clamp(2.25rem,min(9vw,13svh),8rem)] font-normal leading-[0.95] tracking-tight text-foreground">
-            {t("hero.title")}
-          </motion.h1>
+          <Water>
+            <h1 className="max-w-6xl text-[length:clamp(2.25rem,min(9vw,13svh),8rem)] font-normal leading-[0.95] tracking-tight text-foreground">
+              {t("hero.title")}
+            </h1>
+          </Water>
 
-          <motion.div {...enter(0.35)}>
+          <motion.div {...enter(0.6)}>
             <p className="mt-[2.5vh] max-w-md text-base text-neutral-200">{t("hero.subtitle")}</p>
             <Button asChild className="mt-[3vh] rounded-full">
               <a href="#overview">{t("hero.cta")}</a>

@@ -22,33 +22,31 @@ export default function LandingProjects() {
     <div onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(-1)} className="mt-24 border-b border-white/15">
       {caseStudies.map((study, index) => {
         const isOpen = open === index;
-        // Pilot: AI Search plays motion scenes built from its screenshot.
-        const motionPilot = study.slug === "ai-search";
         return (
           <article
             key={study.slug}
             // Pointer move, not enter: rows shifting under a still cursor must not reopen others.
             onPointerMove={(e) => e.pointerType === "mouse" && setOpen(index)}
-            style={{ backgroundColor: isOpen ? study.color : "transparent" }}
+            style={isOpen ? { backgroundColor: study.color, color: study.ink } : { color: "#ffffff" }}
             className="border-t border-white/15 py-10 transition-colors duration-500 sm:py-12"
           >
             <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 xl:px-20">
             <div className="grid gap-5 md:grid-cols-[1fr_1.5fr_220px] md:gap-10">
               <div className="flex flex-col items-start justify-between gap-6">
-                <h3 className="text-[28px] font-medium leading-snug text-white">
+                <h3 className="text-[28px] font-medium leading-snug">
                   <button type="button" aria-expanded={isOpen} onClick={() => setOpen(index)} onFocus={() => setOpen(index)} className="text-left">
                     {study.title}
                   </button>
                 </h3>
                 {isOpen && (
-                  <Link href={`/work/${study.slug}`} className="group flex w-full max-w-[280px] items-center justify-between border-b border-white pb-3 text-[17px] text-white">
+                  <Link href={`/work/${study.slug}`} className="group flex w-full max-w-[280px] items-center justify-between border-b border-current pb-3 text-[17px]">
                     {t("work.case.view")}
                     <ArrowRight className="size-5 transition-transform duration-300 group-hover:translate-x-2" />
                   </Link>
                 )}
               </div>
-              <p className="max-w-md text-lg leading-[1.5] text-white">{texts[index].description}</p>
-              <ul className="text-xs font-semibold uppercase leading-[1.7] tracking-[0.03em] text-white">
+              <p className="max-w-md text-lg leading-[1.5]">{texts[index].description}</p>
+              <ul className="text-xs font-semibold uppercase leading-[1.7] tracking-[0.03em]">
                 {study.tags.map((tag) => (
                   <li key={tag}>{tag}</li>
                 ))}
@@ -66,9 +64,9 @@ export default function LandingProjects() {
                   className="overflow-hidden"
                 >
                   <Link href={`/work/${study.slug}`} tabIndex={-1} aria-hidden="true" className="grid gap-5 pt-10 md:grid-cols-[1.85fr_1fr_1fr]">
-                    <Shot src={study.image} scene={motionPilot ? "flow" : undefined} delay={0.15} className="aspect-[16/9]" />
-                    <Shot src={study.image} scene={motionPilot ? "title" : undefined} zoom={1.7} origin="0% 0%" delay={0.25} className="hidden aspect-[4/3] md:block" />
-                    <Shot src={study.image} scene={motionPilot ? "suggest" : undefined} zoom={1.9} origin="50% 65%" delay={0.35} className="hidden aspect-[4/3] md:block" />
+                    <Shot src={study.image} motionScene={{ slug: study.slug, scene: "flow" }} delay={0.15} className="aspect-[16/9]" />
+                    <Shot src={study.image} motionScene={{ slug: study.slug, scene: "title" }} delay={0.25} className="hidden aspect-[4/3] md:block" />
+                    <Shot src={study.image} motionScene={{ slug: study.slug, scene: "list" }} delay={0.35} className="hidden aspect-[4/3] md:block" />
                   </Link>
                 </motion.div>
               )}

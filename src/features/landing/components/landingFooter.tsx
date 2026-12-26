@@ -8,6 +8,7 @@ import { useTranslation } from "next-i18next";
 // 5. Import Reusable Component
 import { motion } from "framer-motion";
 import Reveal from "@/shared/components/Reveal";
+import Water from "@/shared/components/Water";
 import { signature } from "@/shared/lib/signatureFont";
 
 // 7. Static Data
@@ -39,10 +40,12 @@ export default function LandingFooter() {
   return (
     <footer id="contact" className="overflow-hidden px-5 pb-6 pt-24 text-center sm:px-10 sm:pt-32">
       <div className="mx-auto max-w-7xl">
-        <Reveal>
+        <Water>
           <h2 className="mx-auto max-w-4xl font-serif text-4xl leading-none text-foreground sm:text-6xl">
             {t("footer.heading")}
           </h2>
+        </Water>
+        <Reveal>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <a href="mailto:dzikrialan0@gmail.com" className="rounded-full bg-brand px-7 py-3.5 font-medium text-neutral-950 transition-transform hover:scale-105">
               {t("footer.start")}
@@ -53,7 +56,7 @@ export default function LandingFooter() {
           </div>
         </Reveal>
 
-        {/* The preloader signature returns to sign off, written left to right. */}
+        {/* A handwritten signature signs off, written left to right. */}
         <motion.p
           aria-hidden="true"
           initial={{ clipPath: "inset(-20% 100% -20% 0)" }}

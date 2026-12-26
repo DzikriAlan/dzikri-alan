@@ -38,19 +38,9 @@ export const landingProjects = [
     image: "/work/medmon.webp",
   },
   {
-    title: "Trendnow AI",
-    tags: ["Vue.js", "TypeScript"],
-    image: "/work/trendnowai.webp",
-  },
-  {
     title: "AI Search",
     tags: ["Vue.js", "AI Integration"],
     image: "/work/aisearch.webp",
-  },
-  {
-    title: "Kazee Smartboard",
-    tags: ["Vue.js", "SSE/WebSockets", "Pinia"],
-    image: "/work/smartboard.webp",
   },
   {
     title: "LSP Exam System",
@@ -76,9 +66,9 @@ export const landingProjects = [
 
 // Same order as i18n `capabilities.items`; each points at a project that used it.
 export const landingCapabilities = [
-  { tools: ["Vue.js", "Nuxt.js", "React", "Next.js", "TypeScript", "Tailwind CSS", "UI/UX design", "Motion graphics"], project: "Trendnow AI", slug: "trendnow-ai", image: "/work/trendnowai.webp" },
-  { tools: ["Node.js", "Express.js", "Laravel", "CodeIgniter", "PostgreSQL", "MySQL", "Docker"], project: "LSP Exam System", slug: "lsp-exam-system", image: "/work/lsp.webp" },
-  { tools: ["Prompt engineering", "LLM integration", "Semantic search", "MCP servers"], project: "AI Search", slug: "ai-search", image: "/work/aisearch.webp" },
+  { tools: ["Vue.js", "Nuxt.js", "React", "Next.js", "TypeScript", "Tailwind CSS", "UI/UX design", "Motion graphics"], scene: "interfaces" as const, project: "Casetudy", slug: "casetudy" },
+  { tools: ["Node.js", "Express.js", "Laravel", "CodeIgniter", "PostgreSQL", "MySQL", "Docker"], scene: "backend" as const, project: "LSP Exam System", slug: "lsp-exam-system" },
+  { tools: ["Prompt engineering", "LLM integration", "Semantic search", "MCP servers"], scene: "ai" as const, project: "AI Search", slug: "ai-search" },
 ];
 
 // Quote text lives in the i18n translation files (`testimonials` array,
