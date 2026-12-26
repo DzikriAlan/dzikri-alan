@@ -29,43 +29,6 @@ export const landingSkills = [
   { label: "CSS", icon: "/skills/css.svg" },
 ];
 
-// period/company/logo/image/current live here; role/description are
-// localized via i18n `work.experience` (same order).
-export const landingExperience = [
-  {
-    period: "2026 — Present",
-    company: "Aixel Inovasi Inteligensia",
-    logo: "/experience/aixel-logo.webp",
-    image: "/experience/aixel-activity.webp",
-    current: true,
-    isCompany: true,
-  },
-  {
-    period: "2023 — 2026",
-    company: "Kazee Digital Indonesia",
-    logo: "/experience/kazee-logo.webp",
-    image: "/experience/kazee-activity.webp",
-    current: false,
-    isCompany: true,
-  },
-  {
-    period: "2023",
-    company: "Surya Microsystems International",
-    logo: "/experience/surya-logo.webp",
-    image: "/experience/surya-activity.webp",
-    current: false,
-    isCompany: true,
-  },
-  {
-    period: "2026",
-    company: "Community Projects",
-    logo: "/experience/community-logo.webp",
-    image: "/experience/community-activity.webp",
-    current: false,
-    isCompany: false,
-  },
-];
-
 // title/tags/image live here; category/description are localized via
 // i18n `work.projects` (same order).
 export const landingProjects = [

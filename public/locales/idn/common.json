@@ -1,5 +1,10 @@
 {
-  "nav": {"home": "Beranda", "work": "Karya", "contact": "Kontak", "menu": "Menu"},
+  "nav": {
+    "home": "Beranda",
+    "work": "Karya",
+    "contact": "Kontak",
+    "menu": "Menu"
+  },
   "meta": {
     "title": "DzikriAlan | Fullstack Developer",
     "description": "Dzikri Alan adalah Fullstack Developer yang membangun aplikasi web modern, cepat, dan skalabel."
@@ -33,28 +38,20 @@
     "aiCardDescription": "Prompt dan context engineering, integrasi LLM, serta pembuatan kode berbasis AI untuk antarmuka chat, pencarian semantik, dan MCP server."
   },
   "work": {
-    "case": {"overview": "Ringkasan proyek", "explorations": "Eksplorasi", "explorationsText": "Detail dari layar produk.", "projects": "Proyek", "view": "Lihat Studi Kasus", "back": "Kembali", "stack": "Teknologi", "category": "Kategori", "next": "Studi kasus berikutnya"},
+    "case": {
+      "overview": "Ringkasan proyek",
+      "explorations": "Eksplorasi",
+      "explorationsText": "Detail dari layar produk.",
+      "projects": "Proyek",
+      "view": "Lihat Studi Kasus",
+      "back": "Kembali",
+      "stack": "Teknologi",
+      "category": "Kategori",
+      "next": "Studi kasus berikutnya"
+    },
     "eyebrow": "PENGALAMAN",
-    "title": "Pengalaman & Proyek",
+    "title": "Proyek",
     "description": "Saya membangun produk dan platform full-stack, mulai dari tools berbasis AI hingga sistem produksi, baik sebagai solo developer maupun bagian dari tim engineering yang lebih besar.",
-    "experience": [
-      {
-        "role": "Fullstack Developer",
-        "description": "Mengembangkan EasyAccounting, platform akuntansi berbasis AI (Next.js, TypeScript, PostgreSQL) dengan asisten AI di web chat dan WhatsApp yang mencatat transaksi dari chat, voice note, Excel, PDF, dan foto struk. Mengintegrasikan WhatsApp lewat webhook GOWA, menekan biaya AI sekitar 85% dengan migrasi dari Claude ke DeepSeek disertai pemantauan token per pengguna, membangun Pixel (Next.js, Firebase), melakukan deploy dengan Coolify dan Docker, serta pengujian dengan Vitest dan Playwright."
-      },
-      {
-        "role": "Fullstack Developer",
-        "description": "Merancang arsitektur frontend yang skalabel dengan Vue dan TypeScript di 3 produk sekaligus membangun layanan backend Express.js dan MySQL untuk fitur AI Chat dan Fact Checking, dari database sampai antarmuka. Menstandarkan kontrak respons API, membangun chat real-time dengan streaming SSE/WebSocket yang tahan koneksi tidak stabil, visualisasi geospasial dengan Tegola dan Mapbox GL JS, pembuatan API otomatis yang memangkas waktu pengembangan hingga 40%, serta memimpin sesi mentoring teknis."
-      },
-      {
-        "role": "Fullstack Developer",
-        "description": "Mengembangkan dan memelihara aplikasi web full-stack di berbagai proyek klien menggunakan Vue.js, Laravel, CodeIgniter, dan MySQL. Menerapkan arsitektur frontend berbasis komponen dengan Element Plus sekaligus mengerjakan fitur backend, integrasi database, dan peningkatan pada aplikasi produksi seperti LSP Exam System, Cost Control App, dan Village Website. Berkolaborasi langsung dengan klien untuk menggali kebutuhan, mempresentasikan progres, dan memastikan solusi selaras dengan kebutuhan bisnis."
-      },
-      {
-        "role": "Fullstack Developer",
-        "description": "Mengembangkan MasmasIT, ekosistem komunitas, talent, dan agency untuk praktisi IT Indonesia (Next.js 14, TypeScript, Supabase); FindUSpark, website pengelolaan event dan bracket turnamen (React 19, Vite, Tailwind CSS v4, Supabase Edge Functions); serta Casetudy, platform kurasi studi kasus Product & Design (Next.js, Prisma). Menerapkan konvensi kode FECODE/BECODE untuk banyak kontributor dan berkoordinasi soal kebutuhan fitur serta review pull request dengan anggota komunitas."
-      }
-    ],
     "projects": [
       {
         "category": "Intelijen Media",
@@ -88,8 +85,7 @@
         "category": "Konten",
         "description": "Mengumpulkan studi kasus Product & Design berkualitas tinggi agar siapa pun dapat belajar dari pengalaman nyata dengan mudah dan relevan."
       }
-    ],
-    "myWorkLabel": "My Work"
+    ]
   },
   "strategy": {
     "eyebrow": "Strategi",

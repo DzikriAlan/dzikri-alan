@@ -1,5 +1,10 @@
 {
-  "nav": {"home": "Index", "work": "Work", "contact": "Contact", "menu": "Menu"},
+  "nav": {
+    "home": "Index",
+    "work": "Work",
+    "contact": "Contact",
+    "menu": "Menu"
+  },
   "meta": {
     "title": "DzikriAlan | Fullstack Developer",
     "description": "Dzikri Alan is a Fullstack Developer who builds modern, fast and scalable web applications."
@@ -33,28 +38,20 @@
     "aiCardDescription": "Prompt and context engineering, LLM integration, and AI-driven code generation across chat interfaces, semantic search, and MCP servers."
   },
   "work": {
-    "case": {"overview": "Project overview", "explorations": "Explorations", "explorationsText": "Close-ups of the product screen.", "projects": "Projects", "view": "View Case Study", "back": "Back", "stack": "Stack", "category": "Category", "next": "Next case study"},
+    "case": {
+      "overview": "Project overview",
+      "explorations": "Explorations",
+      "explorationsText": "Close-ups of the product screen.",
+      "projects": "Projects",
+      "view": "View Case Study",
+      "back": "Back",
+      "stack": "Stack",
+      "category": "Category",
+      "next": "Next case study"
+    },
     "eyebrow": "WORK",
-    "title": "Experience & Projects",
+    "title": "Projects",
     "description": "I've been building full-stack products and platforms, from AI-driven tools to production systems, as a solo developer or as part of a larger engineering team.",
-    "experience": [
-      {
-        "role": "Fullstack Developer",
-        "description": "Developed EasyAccounting, an AI-powered accounting platform (Next.js, TypeScript, PostgreSQL) with an AI assistant on web chat and WhatsApp that records transactions from chat, voice notes, Excel, PDF, and receipt photos. Integrated WhatsApp via GOWA webhooks, cut AI costs by ~85% by migrating from Claude to DeepSeek with per-user token monitoring, built Pixel (Next.js, Firebase), deployed with Coolify and Docker, and tested with Vitest and Playwright."
-      },
-      {
-        "role": "Fullstack Developer",
-        "description": "Designed scalable frontend architecture with Vue and TypeScript across 3 products while building Express.js and MySQL backend services for AI Chat and Fact Checking, delivering end-to-end features from database to UI. Standardized API response contracts, engineered real-time chat with resilient SSE/WebSocket streaming, built geospatial visualization with Tegola and Mapbox GL JS, automated API generation that cut development turnaround by 40%, and led technical mentoring sessions."
-      },
-      {
-        "role": "Fullstack Developer",
-        "description": "Developed and maintained full-stack web applications across multiple client projects using Vue.js, Laravel, CodeIgniter, and MySQL. Applied component-based frontend architecture with Element Plus while implementing backend features, database integrations, and production enhancements for the LSP Exam System, Cost Control App, and Village Website. Collaborated directly with clients to gather requirements, present progress, and ensure solutions aligned with business needs."
-      },
-      {
-        "role": "Fullstack Developer",
-        "description": "Developed MasmasIT, a community, talent, and agency ecosystem for Indonesian IT practitioners (Next.js 14, TypeScript, Supabase); FindUSpark, an event and tournament bracket website (React 19, Vite, Tailwind CSS v4, Supabase Edge Functions); and Casetudy, a curated Product & Design case study platform (Next.js, Prisma). Applied FECODE/BECODE conventions across many contributors and coordinated requirements and pull-request reviews with community members."
-      }
-    ],
     "projects": [
       {
         "category": "Media Intelligence",
@@ -88,8 +85,7 @@
         "category": "Content",
         "description": "Curates high-quality Product & Design case studies so anyone can learn from real experience easily and relevantly."
       }
-    ],
-    "myWorkLabel": "My Work"
+    ]
   },
   "strategy": {
     "eyebrow": "Strategy",
