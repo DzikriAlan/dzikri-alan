@@ -13,7 +13,7 @@ import Shot from "./shot";
 // 7. Static Data
 import { caseStudies, type ProjectText } from "../static/caseStudies";
 
-// Phones and tablets have no hover, so rows open by scrolling and close by tapping.
+// Phones and tablets have no hover, so rows follow the scroll, and a tap opens or closes one.
 const TOUCH_QUERY = "(max-width: 767px), (hover: none)";
 
 export default function LandingProjects() {
@@ -25,17 +25,15 @@ export default function LandingProjects() {
   useEffect(() => {
     if (!window.matchMedia(TOUCH_QUERY).matches) return;
     const rows = Array.from(list.current?.children ?? []);
-    // Each row opens once and stays open: closing others would make the page jump mid-scroll,
-    // and watching it again would undo a tap that closed it.
+    // Only the row crossing the middle of the screen is open; it closes once scrolled past.
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          observer.unobserve(entry.target);
-          setOpen((current) => [...current, rows.indexOf(entry.target)]);
+          const index = rows.indexOf(entry.target);
+          setOpen((current) => (entry.isIntersecting ? [index] : current.filter((item) => item !== index)));
         });
       },
-      { rootMargin: "-25% 0px -35% 0px" },
+      { rootMargin: "-50% 0px -50% 0px" },
     );
     rows.forEach((row) => observer.observe(row));
     return () => observer.disconnect();
