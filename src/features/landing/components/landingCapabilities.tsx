@@ -9,6 +9,7 @@ import { useTranslation } from "next-i18next";
 
 // 5. Import Reusable Component
 import Reveal from "@/shared/components/Reveal";
+import ShaderBackdrop from "@/shared/components/ShaderBackdrop";
 
 // 7. Static Data
 import { landingCapabilities } from "../static/landingData";
@@ -21,14 +22,21 @@ export default function LandingCapabilities() {
   const [active, setActive] = useState(0);
 
   return (
-    <section id="capabilities" className="bg-paper px-5 py-24 text-neutral-950 sm:px-10 sm:py-32">
-      <div className="mx-auto max-w-7xl">
+    <section id="capabilities" className="relative overflow-clip px-5 py-24 text-neutral-50 sm:px-10 sm:py-32">
+      {/* The hero's light columns, held in view while the list scrolls over them. */}
+      <div aria-hidden="true" className="absolute inset-0">
+        <div className="sticky top-0 h-screen">
+          <ShaderBackdrop />
+        </div>
+      </div>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-neutral-950 via-transparent to-neutral-950" />
+      <div className="relative mx-auto max-w-7xl">
         <Reveal className="mb-14 flex flex-wrap items-end justify-between gap-6">
           <h2 className="font-serif text-6xl leading-none sm:text-8xl">{t("capabilities.eyebrow")}</h2>
-          <p className="max-w-sm text-lg">{t("overview.introTitle")}</p>
+          <p className="max-w-sm text-lg text-neutral-300">{t("overview.introTitle")}</p>
         </Reveal>
 
-        <ul className="border-b border-neutral-950/20">
+        <ul className="border-b border-white/15">
           {items.map((item, index) => {
             const open = active === index;
             const { tools, project, image, slug } = landingCapabilities[index];
@@ -37,7 +45,7 @@ export default function LandingCapabilities() {
               <li
                 key={item.title}
                 onPointerEnter={(event) => event.pointerType === "mouse" && setActive(index)}
-                className="border-t border-neutral-950/20"
+                className="border-t border-white/15"
               >
                 <button
                   type="button"
@@ -48,7 +56,7 @@ export default function LandingCapabilities() {
                     open ? "" : "opacity-40"
                   }`}
                 >
-                  <span className="w-6 shrink-0 text-sm">0{index + 1}</span>
+                  <span className="w-6 shrink-0 text-sm text-brand">0{index + 1}</span>
                   {item.title}
                 </button>
 
@@ -56,10 +64,10 @@ export default function LandingCapabilities() {
                   <div className="overflow-hidden">
                     <div className="grid gap-8 pb-8 sm:pl-14 lg:grid-cols-[1.2fr_1fr]">
                       <div>
-                        <p className="max-w-xl text-lg">{item.description}</p>
+                        <p className="max-w-xl text-lg text-neutral-300">{item.description}</p>
                         <ul className="mt-6 flex flex-wrap gap-2 text-sm">
                           {tools.map((tool) => (
-                            <li key={tool} className="rounded-full border border-neutral-950/30 px-4 py-1.5">
+                            <li key={tool} className="rounded-full border border-white/20 bg-neutral-950/60 backdrop-blur px-4 py-1.5">
                               {tool}
                             </li>
                           ))}
@@ -89,12 +97,12 @@ export default function LandingCapabilities() {
         </ul>
 
         <div className="mt-12 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-md">{t("overview.introDescription")}</p>
+          <p className="max-w-md text-neutral-300">{t("overview.introDescription")}</p>
           <a
             href="https://wa.me/6282123339099"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-fit shrink-0 rounded-full bg-neutral-950 px-7 py-3.5 text-sm font-medium text-neutral-50 transition-transform hover:scale-105"
+            className="w-fit shrink-0 rounded-full bg-brand px-7 py-3.5 text-sm font-medium text-neutral-950 transition-transform hover:scale-105"
           >
             {t("overview.sayHello")}
           </a>

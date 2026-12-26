@@ -15,15 +15,15 @@ export default function LandingFaq() {
   const [active, setActive] = useState<number | null>(null);
 
   return (
-    <section id="faq" className="bg-paper px-5 pb-24 pt-14 text-neutral-950 sm:px-10 sm:pb-32">
+    <section id="faq" className="px-5 pb-24 pt-14 text-neutral-100 sm:px-10 sm:pb-32">
       <Reveal className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1fr_2.2fr]">
         <p className="text-xs font-semibold uppercase tracking-widest">{t("faq.eyebrow")} /</p>
-        <div className="border-b border-neutral-950/20">
+        <div className="border-b border-white/15">
           {items.map((faq, index) => {
             const open = active === index;
 
             return (
-              <div key={faq.question} className="border-t border-neutral-950/20">
+              <div key={faq.question} className="border-t border-white/15">
                 <button
                   type="button"
                   onClick={() => setActive(open ? null : index)}
