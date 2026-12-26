@@ -13,10 +13,10 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["var(--font-saans)", "sans-serif"],
-        display: ["var(--font-saans)", "sans-serif"],
+        sans: ["var(--font-sans)", "sans-serif"],
+        serif: ["var(--font-serif)", "serif"],
+        display: ["var(--font-sans)", "sans-serif"],
         mono: ["var(--font-jetbrains-mono)", "monospace"],
-        saans: ["var(--font-saans)", "sans-serif"],
       },
 
       colors: {

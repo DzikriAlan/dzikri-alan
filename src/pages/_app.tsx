@@ -1,42 +1,13 @@
 import type { AppProps } from "next/app";
-import { JetBrains_Mono } from "next/font/google";
-import localFont from "next/font/local";
+import { Figtree, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { appWithTranslation } from "next-i18next";
 import "@/shared/styles/globals.css";
 import nextI18NextConfig from "../../next-i18next.config";
 
-const saans = localFont({
-  src: [
-    {
-      path: "../shared/fonts/saans/Saans-TRIAL-Light.woff2",
-      weight: "300",
-      style: "normal",
-    },
-    {
-      path: "../shared/fonts/saans/Saans-TRIAL-Regular.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../shared/fonts/saans/Saans-TRIAL-Medium.woff2",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "../shared/fonts/saans/Saans-TRIAL-SemiBold.woff2",
-      weight: "600",
-      style: "normal",
-    },
-    {
-      path: "../shared/fonts/saans/Saans-TRIAL-Bold.woff2",
-      weight: "700",
-      style: "normal",
-    },
-  ],
-  variable: "--font-saans",
-});
+const sans = Figtree({ subsets: ["latin"], variable: "--font-sans" });
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", variable: "--font-serif" });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
@@ -57,7 +28,7 @@ function App({ Component, pageProps }: AppProps) {
   return (
     <QueryClientProvider client={queryClient}>
       <div
-        className={`${jetbrainsMono.variable} ${saans.variable} font-sans`}
+        className={`${jetbrainsMono.variable} ${sans.variable} ${serif.variable} font-sans`}
       >
         <Component {...pageProps} />
       </div>

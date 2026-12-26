@@ -11,6 +11,9 @@ const NAME = "Dzikri Alan";
 const WRITE_MS = 1700;
 const SPLASH_MS = 1500;
 
+// Play once per visit; coming back from a case study should not replay it.
+let played = false;
+
 // uInk holds the signature mask (white on black). Writing reveals it left to
 // right; splashing sends a ripple from the last stroke that breaks the sheet.
 const fragment = `
@@ -104,7 +107,7 @@ export default function Preloader() {
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (played || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setDone(true);
       return;
     }
@@ -140,7 +143,10 @@ export default function Preloader() {
         // The canvas now paints the green itself, so drop the CSS placeholder.
         canvas.parentElement!.style.background = "transparent";
         if (splash < 1) frame = requestAnimationFrame(tick);
-        else setDone(true);
+        else {
+          played = true;
+          setDone(true);
+        }
       };
       frame = requestAnimationFrame(tick);
     });

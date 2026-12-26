@@ -32,6 +32,7 @@
     "aiCardDescription": "Prompt dan context engineering, integrasi LLM, serta pembuatan kode berbasis AI untuk antarmuka chat, pencarian semantik, dan MCP server."
   },
   "work": {
+    "case": {"view": "Lihat Studi Kasus", "back": "Kembali", "stack": "Teknologi", "category": "Kategori", "next": "Studi kasus berikutnya"},
     "eyebrow": "PENGALAMAN",
     "title": "Pengalaman & Proyek",
     "description": "Saya membangun produk dan platform full-stack, mulai dari tools berbasis AI hingga sistem produksi, baik sebagai solo developer maupun bagian dari tim engineering yang lebih besar.",
