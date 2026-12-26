@@ -107,6 +107,30 @@ export default function Preloader() {
   const ref = useRef<HTMLCanvasElement>(null);
   const [done, setDone] = useState(false);
 
+  // Hold the page on the hero while loading: no user scroll, no restored position.
+  useEffect(() => {
+    if (done || played) return;
+    const root = document.documentElement;
+    const forget = () => (history.scrollRestoration = "manual");
+    forget();
+    window.scrollTo(0, 0);
+    root.style.overflow = "hidden";
+    root.style.scrollbarGutter = "stable";
+
+    return () => {
+      root.style.overflow = "";
+      root.style.scrollbarGutter = "";
+      history.scrollRestoration = "auto";
+    };
+  }, [done]);
+
+  // Reloading later must also start at the top; scrollRestoration is read on the next load.
+  useEffect(() => {
+    const forget = () => (history.scrollRestoration = "manual");
+    window.addEventListener("pagehide", forget);
+    return () => window.removeEventListener("pagehide", forget);
+  }, []);
+
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
