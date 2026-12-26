@@ -28,7 +28,10 @@
   "overview": {
     "introTitle": "Fullstack Developer experienced in taking products from concept to launch.",
     "introDescription": "If you're looking to build a scalable, AI-driven web product, get in touch to discuss your requirements with me in more detail.",
-    "sayHello": "Say hello"
+    "sayHello": "Say hello",
+    "showTestimonialFrom": "Show testimonial from {{name}}",
+    "previousTestimonial": "Previous testimonial",
+    "nextTestimonial": "Next testimonial"
   },
   "work": {
     "case": {
@@ -118,15 +121,12 @@
   },
   "testimonials": [
     {
-      "quote": "I had a great experience working with Dzikri. He consistently delivered clean, high-quality work and demonstrated strong technical skills. Communication was always clear and professional, making collaboration smooth and efficient. Dzikri is reliable, easy to work with, and always committed to delivering the best results. I highly recommend him for any team or project.",
-      "highlight": "He consistently delivered clean, high-quality work."
+      "quote": "I had a great experience working with Dzikri. He consistently delivered clean, high-quality work and demonstrated strong technical skills. Communication was always clear and professional, making collaboration smooth and efficient. Dzikri is reliable, easy to work with, and always committed to delivering the best results. I highly recommend him for any team or project."
     },
     {
-      "quote": "He has a strong sense of curiosity and is always eager to learn and grow. His frontend skills are excellent, and he's also a capable full-stack engineer. He's easy to work with, an effective team player, and even in high-pressure situations, he helps keep discussions calm and productive. On top of that, he has a strong sense of ownership—once he takes responsibility for something, he makes sure it's delivered well.\n\nI'm confident he'll continue to grow and become an even stronger, well-rounded engineer in the future.",
-      "highlight": "Once he takes responsibility for something, he makes sure it's delivered well."
+      "quote": "He has a strong sense of curiosity and is always eager to learn and grow. His frontend skills are excellent, and he's also a capable full-stack engineer. He's easy to work with, an effective team player, and even in high-pressure situations, he helps keep discussions calm and productive. On top of that, he has a strong sense of ownership—once he takes responsibility for something, he makes sure it's delivered well.\n\nI'm confident he'll continue to grow and become an even stronger, well-rounded engineer in the future."
     }
   ],
-  "testimonialHeading": "Working with me",
   "capabilities": {
     "eyebrow": "Capabilities",
     "items": [
@@ -147,7 +147,5 @@
         "description": "Live streaming data and geospatial visualisation for monitoring dashboards."
       }
     ]
-  },
-  "testimonialMore": "Read the full note",
-  "testimonialLess": "Hide the full note"
+  }
 }

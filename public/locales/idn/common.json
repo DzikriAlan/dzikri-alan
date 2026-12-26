@@ -28,7 +28,10 @@
   "overview": {
     "introTitle": "Fullstack Developer berpengalaman membawa produk dari konsep hingga peluncuran.",
     "introDescription": "Jika Anda ingin membangun produk web yang skalabel dan berbasis AI, hubungi saya untuk membahas kebutuhan Anda lebih lanjut.",
-    "sayHello": "Say hello"
+    "sayHello": "Say hello",
+    "showTestimonialFrom": "Tampilkan testimoni dari {{name}}",
+    "previousTestimonial": "Testimoni sebelumnya",
+    "nextTestimonial": "Testimoni berikutnya"
   },
   "work": {
     "case": {
@@ -118,15 +121,12 @@
   },
   "testimonials": [
     {
-      "quote": "Saya punya pengalaman yang sangat baik bekerja dengan Dzikri. Ia konsisten menghasilkan pekerjaan yang rapi dan berkualitas tinggi serta menunjukkan kemampuan teknis yang kuat. Komunikasinya selalu jelas dan profesional, membuat kolaborasi berjalan lancar dan efisien. Dzikri dapat diandalkan, mudah diajak bekerja sama, dan selalu berkomitmen memberikan hasil terbaik. Saya sangat merekomendasikannya untuk tim atau proyek apa pun.",
-      "highlight": "Ia konsisten menghasilkan pekerjaan yang rapi dan berkualitas tinggi."
+      "quote": "Saya punya pengalaman yang sangat baik bekerja dengan Dzikri. Ia konsisten menghasilkan pekerjaan yang rapi dan berkualitas tinggi serta menunjukkan kemampuan teknis yang kuat. Komunikasinya selalu jelas dan profesional, membuat kolaborasi berjalan lancar dan efisien. Dzikri dapat diandalkan, mudah diajak bekerja sama, dan selalu berkomitmen memberikan hasil terbaik. Saya sangat merekomendasikannya untuk tim atau proyek apa pun."
     },
     {
-      "quote": "Ia memiliki rasa ingin tahu yang tinggi dan selalu bersemangat untuk belajar dan berkembang. Kemampuan frontend-nya sangat baik, dan ia juga mampu menjadi full-stack engineer yang andal. Ia mudah diajak bekerja sama, menjadi rekan tim yang efektif, dan bahkan dalam situasi yang penuh tekanan, ia membantu menjaga diskusi tetap tenang dan produktif. Selain itu, ia memiliki rasa tanggung jawab yang kuat—begitu ia mengambil tanggung jawab atas sesuatu, ia memastikan hal itu terselesaikan dengan baik.\n\nSaya yakin ia akan terus berkembang menjadi engineer yang semakin kuat dan menyeluruh di masa depan.",
-      "highlight": "Begitu ia mengambil tanggung jawab atas sesuatu, ia memastikan hal itu terselesaikan dengan baik."
+      "quote": "Ia memiliki rasa ingin tahu yang tinggi dan selalu bersemangat untuk belajar dan berkembang. Kemampuan frontend-nya sangat baik, dan ia juga mampu menjadi full-stack engineer yang andal. Ia mudah diajak bekerja sama, menjadi rekan tim yang efektif, dan bahkan dalam situasi yang penuh tekanan, ia membantu menjaga diskusi tetap tenang dan produktif. Selain itu, ia memiliki rasa tanggung jawab yang kuat—begitu ia mengambil tanggung jawab atas sesuatu, ia memastikan hal itu terselesaikan dengan baik.\n\nSaya yakin ia akan terus berkembang menjadi engineer yang semakin kuat dan menyeluruh di masa depan."
     }
   ],
-  "testimonialHeading": "Bekerja bersama saya",
   "capabilities": {
     "eyebrow": "Kemampuan",
     "items": [
@@ -147,7 +147,5 @@
         "description": "Data streaming langsung dan visualisasi geospasial untuk dashboard monitoring."
       }
     ]
-  },
-  "testimonialMore": "Baca catatan lengkap",
-  "testimonialLess": "Tutup catatan lengkap"
+  }
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useInView, useReducedMotion } from "framer-motion";
 import * as THREE from "three";
 
@@ -39,13 +39,17 @@ function Plane() {
     [],
   );
 
-  // Window listener: the hero content sits above the canvas and would swallow canvas events.
+  const canvas = useThree((state) => state.gl.domElement);
+
+  // Window listener: the section content sits above the canvas and would swallow canvas events.
   useEffect(() => {
-    const move = (e: PointerEvent) =>
-      pointer.current.set(e.clientX / window.innerWidth, 1 - e.clientY / window.innerHeight);
+    const move = (e: PointerEvent) => {
+      const box = canvas.getBoundingClientRect();
+      pointer.current.set((e.clientX - box.left) / box.width, 1 - (e.clientY - box.top) / box.height);
+    };
     window.addEventListener("pointermove", move);
     return () => window.removeEventListener("pointermove", move);
-  }, []);
+  }, [canvas]);
 
   useFrame((_, delta) => {
     if (!material.current) return;
