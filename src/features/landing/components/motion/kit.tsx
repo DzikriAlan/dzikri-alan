@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import { useReducedMotion } from "framer-motion";
 import { MousePointer2 } from "lucide-react";
@@ -67,3 +68,45 @@ export function Stage({ theme, label, still, children }: StageProps) {
     </div>
   );
 }
+
+/** A region of an image as x, y, width, height in the image's own pixels. */
+export type Box = readonly [number, number, number, number];
+
+interface CropProps {
+  readonly src: string;
+  /** Natural size of the image. */
+  readonly size: readonly [number, number];
+  readonly box: Box;
+  readonly width: string;
+  readonly className?: string;
+  readonly style?: CSSProperties;
+  readonly children?: React.ReactNode;
+}
+
+/** Shows one region of a real screenshot, so a scene can move the product's own pixels. */
+export function Crop({ src, size: [W, H], box: [x, y, w, h], width, className = "", style, children }: CropProps) {
+  return (
+    <span
+      className={`${s.real} ${className}`}
+      style={{
+        width,
+        aspectRatio: `${w} / ${h}`,
+        backgroundImage: `url(${src})`,
+        backgroundSize: `${(W / w) * 100}% auto`,
+        backgroundPosition: `${w === W ? 0 : (x / (W - w)) * 100}% ${h === H ? 0 : (y / (H - h)) * 100}%`,
+        ...style,
+      }}
+    >
+      {children}
+    </span>
+  );
+}
+
+/** Places an overlay on `target` (image pixels) inside a Crop showing `box`. */
+export const over = (box: Box, target: Box): CSSProperties => ({
+  position: "absolute",
+  left: `${((target[0] - box[0]) / box[2]) * 100}%`,
+  top: `${((target[1] - box[1]) / box[3]) * 100}%`,
+  width: `${(target[2] / box[2]) * 100}%`,
+  height: `${(target[3] / box[3]) * 100}%`,
+});

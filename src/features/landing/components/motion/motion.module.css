@@ -143,3 +143,67 @@
 .wire { position: relative; width: 4em; height: 0.18em; background: var(--line); }
 .wire span { position: absolute; top: -0.3em; left: 0; width: 0.8em; height: 0.8em; border-radius: 50%; background: var(--accent); animation-name: travel; animation-duration: 2.5s !important; animation-timing-function: ease-in-out !important; }
 @keyframes travel { 0% { left: 0; opacity: 0; } 20%, 80% { opacity: 1; } 100% { left: 3.2em; opacity: 0; } }
+
+/* ---------- real screenshot crops (fitur 12-16) ---------- */
+.real { position: relative; display: block; background-repeat: no-repeat; border-radius: 0.5em; }
+.stack { display: grid; justify-items: center; gap: 0.8em; }
+.frame { position: relative; overflow: hidden; border-radius: 0.8em; box-shadow: 0 1.2em 3em color-mix(in srgb, var(--accent) 18%, transparent); }
+.pop { animation-name: pop; }
+.wipe { animation-name: wipe; }
+@keyframes wipe { 0%, 4% { clip-path: inset(0 100% 0 0); opacity: 1; } 26%, 90% { clip-path: inset(0); opacity: 1; } 97%, 100% { clip-path: inset(0); opacity: 0; } }
+.wipeUp { animation-name: wipeUp; }
+@keyframes wipeUp { 0%, 24% { clip-path: inset(100% 0 0 0); opacity: 1; } 50%, 90% { clip-path: inset(0); opacity: 1; } 97%, 100% { clip-path: inset(0); opacity: 0; } }
+.hot { position: absolute; border: 0.16em solid var(--accent); border-radius: 0.5em; background: color-mix(in srgb, var(--accent) 18%, transparent); animation-name: hot; }
+@keyframes hot { 0%, 34% { opacity: 0; transform: scale(1.15); } 40%, 90% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+.flash { position: absolute; border-radius: 0.5em; background: color-mix(in srgb, var(--accent) 35%, transparent); animation-name: flash; }
+@keyframes flash { 0%, 56% { opacity: 0; } 58%, 66% { opacity: 1; } 72%, 100% { opacity: 0; } }
+.camera { transform-origin: 24% 4%; animation-name: camera; }
+@keyframes camera { 0%, 24% { transform: none; } 40%, 84% { transform: scale(2.4); } 100% { transform: none; } }
+.dim { animation-name: dim; }
+@keyframes dim { 0%, 2% { filter: brightness(0.12); } 24%, 92% { filter: brightness(1); } 98%, 100% { filter: brightness(0.12); } }
+.pan { transform-origin: var(--ox, 50%) var(--oy, 50%); animation-name: pan; animation-timing-function: ease-in-out !important; }
+@keyframes pan { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+.goesLate { margin-top: 1.4em; font-size: 1.3em; font-weight: 700; white-space: nowrap; animation-name: goesLate; }
+@keyframes goesLate { 0%, 64% { opacity: 0; transform: translateY(1em); } 72%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.cardOut { animation-name: cardOut; }
+@keyframes cardOut { 0% { opacity: 0; transform: scale(0.9); } 6%, 62% { opacity: 1; transform: none; } 70%, 100% { opacity: 0; transform: translateX(-30%) scale(0.9); } }
+.cover2 { display: flex; align-items: center; overflow: hidden; padding: 0 0.6em; border-radius: 0.25em; background: #fff; }
+.over { position: absolute; left: 12%; right: 12%; bottom: 8%; animation-name: reveal; }
+.over .panel { width: 100%; text-align: left; }
+.cardUp { animation-name: cardUp; }
+@keyframes cardUp { 0%, 6% { opacity: 0; transform: translateY(3em) rotate(-4deg); } 20%, 90% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+.row3 { display: flex; gap: 0.7em; }
+.nudge { animation-name: nudge; }
+@keyframes nudge { 0%, 40% { transform: none; } 58%, 70% { transform: translateY(-1.2em) rotate(-3deg); } 88%, 100% { transform: none; } }
+
+/* list variants */
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7em; max-width: 30em; }
+.chip { padding: 0.5em 1em; border-radius: 2em; border: 0.1em solid var(--accent); background: var(--soft); font-weight: 700; white-space: nowrap; animation-name: chip; }
+@keyframes chip { 0%, 6% { opacity: 0; transform: scale(0.4) rotate(-6deg); } 16%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; } }
+.tickBox { position: relative; width: 22em; height: 3em; text-align: center; }
+.tick { position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.3em; font-weight: 800; white-space: nowrap; border-bottom: 0.14em solid var(--accent); animation-name: tick; }
+@keyframes tick { 0%, 100% { opacity: 0; transform: translateY(1em); } 4%, 26% { opacity: 1; transform: none; } 32% { opacity: 0; transform: translateY(-1em); } }
+
+/* Backend & Data: write lane and read lane */
+.lanes { display: grid; gap: 2.2em; }
+.lane { position: relative; display: flex; align-items: center; }
+.lane .node { width: 5em; padding: 0.6em 0; font-size: 0.8em; }
+.lane .wire { width: 2.6em; }
+.tag { position: absolute; top: -1.4em; left: 0; font-size: 0.7em; font-weight: 700; color: var(--accent); white-space: nowrap; animation-name: reveal; }
+.packet { position: absolute; left: 0; top: 50%; width: 0.9em; height: 0.9em; margin-top: -0.45em; border-radius: 50%; background: var(--accent); animation-name: packet; animation-timing-function: ease-in-out !important; }
+@keyframes packet { 0%, 4% { left: 2%; opacity: 0; } 8% { opacity: 1; } 40% { left: 96%; opacity: 1; } 44%, 100% { left: 96%; opacity: 0; } }
+.packetRead { animation-name: packetRead; }
+@keyframes packetRead { 0%, 50% { left: 2%; opacity: 0; } 54% { opacity: 1; } 86% { left: 96%; opacity: 1; } 90%, 100% { left: 96%; opacity: 0; } }
+
+/* AI Applications: pick a suggestion, send it */
+.pickHint { position: absolute; left: 0.3em; animation-name: pickHint; }
+@keyframes pickHint { 0%, 44% { opacity: 1; } 45%, 100% { opacity: 0; } }
+.pickTyped { animation-name: pickTyped; animation-timing-function: steps(44) !important; }
+@keyframes pickTyped { 0%, 46% { width: 0; } 56%, 100% { width: 21em; } }
+.pickRow { position: relative; }
+.pickBar { position: absolute; inset: 0 -0.4em; border-radius: 0.6em; background: color-mix(in srgb, var(--accent) 16%, transparent); animation-name: pickBar; }
+@keyframes pickBar { 0%, 34% { opacity: 0; } 38%, 50% { opacity: 1; } 56%, 100% { opacity: 0; } }
+.pickCursor { right: 2em; top: 0.3em; animation-name: pickCursor; }
+@keyframes pickCursor { 0%, 28% { opacity: 0; transform: translate(6em, 4em); } 33% { opacity: 1; transform: translate(6em, 4em); } 38% { opacity: 1; transform: none; } 40% { transform: scale(0.75); } 43% { transform: none; } 50%, 100% { opacity: 0; } }
+.sendCursor { right: -0.6em; bottom: -0.9em; animation-name: sendCursor; }
+@keyframes sendCursor { 0%, 50% { opacity: 0; transform: translate(6em, 3em); } 54% { opacity: 1; transform: translate(2em, 1em); } 60% { opacity: 1; transform: none; } 62% { transform: scale(0.75); } 66% { opacity: 1; transform: none; } 70%, 100% { opacity: 0; } }
