@@ -5,6 +5,8 @@ import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import { useTranslation } from "next-i18next";
 
 // 5. Import Feature Components
+import LandingMarquee from "@/features/landing/components/landingMarquee";
+import CursorRing from "@/shared/components/CursorRing";
 import LandingHero from "@/features/landing/components/landingHero";
 import LandingOverview from "@/features/landing/components/landingOverview";
 import LandingStrategy from "@/features/landing/components/landingStrategy";
@@ -27,8 +29,14 @@ const Home: NextPage = () => {
         <meta name="description" content={t("meta.description")} />
       </Head>
       <main className="min-h-screen bg-neutral-950">
+        <div aria-hidden="true" className="preloader">
+          <span>DzikriAlan</span>
+        </div>
+        <div aria-hidden="true" className="grain" />
+        <CursorRing />
         <LanguageToggle />
         <LandingHero />
+        <LandingMarquee />
         <LandingOverview />
         <LandingWork />
         <LandingStrategy />

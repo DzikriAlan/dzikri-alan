@@ -1,0 +1,80 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { useInView, useReducedMotion } from "framer-motion";
+import * as THREE from "three";
+
+const vertex = /* glsl */ `
+  varying vec2 vUv;
+  void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }
+`;
+
+// Vertical light columns that drift and bend toward the pointer.
+const fragment = /* glsl */ `
+  uniform float uTime;
+  uniform vec2 uPointer;
+  varying vec2 vUv;
+  float hash(float n) { return fract(sin(n) * 43758.5453); }
+  void main() {
+    vec2 uv = vUv;
+    float pull = exp(-6.0 * distance(uv, uPointer));
+    float x = uv.x * 48.0 + sin(uv.y * 3.0 + uTime * 0.4) * 0.6 + pull * 2.5;
+    float id = floor(x);
+    float line = pow(1.0 - abs(fract(x) - 0.5) * 2.0, 6.0);
+    float flow = 0.5 + 0.5 * sin(uv.y * 4.0 - uTime * (0.4 + hash(id)) + hash(id) * 6.28);
+    float fade = smoothstep(0.0, 0.7, 1.0 - uv.y);
+    vec3 lime = vec3(0.64, 1.0, 0.07);
+    vec3 teal = vec3(0.05, 0.45, 0.4);
+    vec3 col = mix(teal, lime, flow) * line * flow * (fade * 0.45 + pull * 0.6);
+    gl_FragColor = vec4(vec3(0.02) + col, 1.0);
+  }
+`;
+
+function Plane() {
+  const material = useRef<THREE.ShaderMaterial>(null);
+  const pointer = useRef(new THREE.Vector2(0.7, 0.6));
+  const uniforms = useMemo(
+    () => ({ uTime: { value: 0 }, uPointer: { value: new THREE.Vector2(0.7, 0.6) } }),
+    [],
+  );
+
+  // Window listener: the hero content sits above the canvas and would swallow canvas events.
+  useEffect(() => {
+    const move = (e: PointerEvent) =>
+      pointer.current.set(e.clientX / window.innerWidth, 1 - e.clientY / window.innerHeight);
+    window.addEventListener("pointermove", move);
+    return () => window.removeEventListener("pointermove", move);
+  }, []);
+
+  useFrame((_, delta) => {
+    if (!material.current) return;
+    material.current.uniforms.uTime.value += delta;
+    material.current.uniforms.uPointer.value.lerp(pointer.current, 0.06);
+  });
+
+  return (
+    <mesh>
+      <planeGeometry args={[2, 2]} />
+      <shaderMaterial ref={material} vertexShader={vertex} fragmentShader={fragment} uniforms={uniforms} />
+    </mesh>
+  );
+}
+
+export default function ShaderBackdrop() {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref);
+  const reduced = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
+  return (
+    <div ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-0">
+      {mounted && (
+        <Canvas dpr={[1, 1.5]} frameloop={reduced ? "demand" : inView ? "always" : "never"}>
+          <Plane />
+        </Canvas>
+      )}
+    </div>
+  );
+}

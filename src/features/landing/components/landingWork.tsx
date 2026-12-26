@@ -1,6 +1,7 @@
 // 1. Import External Library
 import Image, { type StaticImageData } from "next/image";
 import { useTranslation } from "next-i18next";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform, useVelocity, type MotionValue } from "framer-motion";
 
 // 7. Static Data
 import { landingExperience, landingProjects } from "../static/landingData";
@@ -25,6 +26,42 @@ interface ProjectText {
   description: string;
 }
 
+interface ProjectCardProps {
+  readonly project: (typeof landingProjects)[number];
+  readonly text: ProjectText;
+  readonly bend: MotionValue<number>;
+  readonly offset: boolean;
+}
+
+function ProjectCard({ project, text, bend, offset }: ProjectCardProps) {
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 80 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+      className={`group ${offset ? "md:mt-24" : ""}`}
+    >
+      {/* The frame skews with scroll speed, so fast scrolling visibly bends the grid. */}
+      <motion.div style={{ skewY: bend }} className="relative aspect-[4/3] overflow-hidden rounded-xl border border-surface-border bg-neutral-900">
+        <Image
+          src={project.image}
+          alt={project.title}
+          fill
+          sizes="(min-width: 768px) 50vw, 100vw"
+          className="object-cover transition duration-700 ease-smooth group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+        />
+      </motion.div>
+      <div className="mt-4 border-b border-surface-border pb-4 transition-colors duration-500 group-hover:border-brand">
+        <p className="font-mono text-xs uppercase tracking-widest text-brand">{text.category}</p>
+        <h3 className="mt-1 text-2xl text-foreground">{project.title}</h3>
+        <p className="mt-2 text-sm text-neutral-300">{text.description}</p>
+        <p className="mt-2 text-xs text-neutral-300">{project.tags.join(" · ")}</p>
+      </div>
+    </motion.article>
+  );
+}
+
 export default function LandingWork() {
   const { t } = useTranslation("common");
   const experienceText = t("work.experience", {
@@ -32,26 +69,20 @@ export default function LandingWork() {
   }) as ExperienceText[];
   const projectText = t("work.projects", { returnObjects: true }) as ProjectText[];
 
-  const rows: Row[] = [
-    ...landingExperience.map((exp, index) => ({
-      key: exp.company,
-      category: exp.period,
-      title: exp.company,
-      description: experienceText[index].description,
-      tags: [experienceText[index].role],
-      image: exp.image,
-      isMyWork: !exp.isCompany,
-    })),
-    ...landingProjects.map((project, index) => ({
-      key: project.title,
-      category: projectText[index].category,
-      title: project.title,
-      description: projectText[index].description,
-      tags: project.tags,
-      image: project.image,
-      isMyWork: true,
-    })),
-  ];
+  const rows: Row[] = landingExperience.map((exp, index) => ({
+    key: exp.company,
+    category: exp.period,
+    title: exp.company,
+    description: experienceText[index].description,
+    tags: [experienceText[index].role],
+    image: exp.image,
+    isMyWork: !exp.isCompany,
+  }));
+
+  const reduced = useReducedMotion();
+  const { scrollY } = useScroll();
+  const velocity = useSpring(useVelocity(scrollY), { stiffness: 200, damping: 40 });
+  const bend = useTransform(velocity, [-2500, 2500], reduced ? [0, 0] : [-4, 4]);
 
   return (
     <section id="work" className="scroll-mt-28 py-20">
@@ -111,6 +142,12 @@ export default function LandingWork() {
                 </div>
               </div>
             </div>
+          ))}
+        </div>
+
+        <div className="mt-24 grid gap-x-8 gap-y-16 md:grid-cols-2">
+          {landingProjects.map((project, index) => (
+            <ProjectCard key={project.title} project={project} text={projectText[index]} bend={bend} offset={index % 2 === 1} />
           ))}
         </div>
       </div>
