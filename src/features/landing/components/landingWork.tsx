@@ -53,7 +53,7 @@ export default function LandingWork() {
             <div
               key={row.key}
               style={{ zIndex: index + 1, top: "96px" }}
-              className="sticky mb-6 grid overflow-hidden rounded-2xl border border-surface-border bg-black shadow-card md:grid-cols-2"
+              className="mb-6 md:sticky grid overflow-hidden rounded-2xl border border-surface-border bg-black shadow-card md:grid-cols-2"
             >
               <div className="flex flex-col justify-between gap-6 p-8 sm:p-10 lg:p-12">
                 <div className="flex flex-wrap items-center gap-3">
