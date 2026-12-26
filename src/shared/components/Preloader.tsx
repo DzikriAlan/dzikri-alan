@@ -15,7 +15,7 @@ const SPLASH_MS = 1500;
 // right; splashing sends a ripple from the last stroke that breaks the sheet.
 const fragment = `
   uniform sampler2D uInk;
-  uniform float uWrite, uSplash, uAspect, uX0, uX1;
+  uniform float uWrite, uSplash, uAspect, uX0, uX1, uTime;
   uniform vec2 uStart;
   float noise(vec2 p) {
     vec2 i = floor(p), f = fract(p);
@@ -39,11 +39,30 @@ const fragment = `
     float written = 1. - smoothstep(pen - 0.02, pen, position);
     float ink = texture2D(uInk, uv).r * written * step(0.001, uWrite);
 
-    vec3 green = vec3(0.639, 1.0, 0.071);
-    vec3 color = mix(green, vec3(0.02), ink) + wave * 0.35;
+    // Deep water: slow caustic light over a near-black emerald.
+    vec2 w = uv * vec2(uAspect, 1.) * 3.;
+    float flow = noise(w + vec2(noise(w + uTime * 0.35), noise(w - uTime * 0.25)) * 2.2);
+    vec3 lime = vec3(0.639, 1.0, 0.071);
+    vec3 color = mix(vec3(0.008, 0.035, 0.035), vec3(0.02, 0.19, 0.15), flow * flow);
+    color += lime * pow(flow, 6.) * 0.18;
+    color *= 1. - 0.6 * length(vUv - 0.5);
+
+    // Glow around the ink, then the ink itself, brightest where the pen is.
+    float halo = 0.;
+    for (int i = 0; i < 8; i++) {
+      float a = float(i) * 0.785;
+      halo += texture2D(uInk, uv + vec2(cos(a) / uAspect, sin(a)) * 0.012).r;
+    }
+    color += lime * halo / 8. * written * step(0.001, uWrite) * 0.35;
+    float nib = exp(-abs(position - pen) * 22.) * (1. - step(0.999, uWrite));
+    color = mix(color, mix(vec3(0.95, 1., 0.9), lime, nib), ink);
+    color += lime * wave * 0.5;
 
     float ragged = noise(vUv * vec2(uAspect, 1.) * 9.) * 0.45;
     float alpha = smoothstep(front - 0.06, front + 0.02, dist + ragged);
+    // Bright rim on the breaking edge, so the dissolve reads against the dark page.
+    float rim = (1. - smoothstep(0.0, 0.09, abs(dist + ragged - front))) * step(0.001, uSplash);
+    color = mix(color, lime, rim * 0.9);
     alpha = mix(1., alpha, step(0.001, uSplash));
     gl_FragColor = vec4(color * alpha, alpha);
   }
@@ -116,6 +135,7 @@ export default function Preloader() {
         const splash = Math.max(0, (elapsed - WRITE_MS - 200) / SPLASH_MS);
         quad.set("uWrite", write * write * (3 - 2 * write));
         quad.set("uSplash", Math.min(splash, 1));
+        quad.set("uTime", elapsed / 1000);
         quad.draw();
         // The canvas now paints the green itself, so drop the CSS placeholder.
         canvas.parentElement!.style.background = "transparent";

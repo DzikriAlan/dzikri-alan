@@ -32,7 +32,6 @@
     "aiCardDescription": "Prompt and context engineering, LLM integration, and AI-driven code generation across chat interfaces, semantic search, and MCP servers."
   },
   "work": {
-    "view": {"gallery": "Gallery", "list": "List"},
     "eyebrow": "WORK",
     "title": "Experience & Projects",
     "description": "I've been building full-stack products and platforms, from AI-driven tools to production systems, as a solo developer or as part of a larger engineering team.",

@@ -1,285 +1,101 @@
 "use client";
 
 // 1. Import External Library
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import Image from "next/image";
-import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-  useVelocity,
-  type MotionValue,
-} from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { useTranslation } from "next-i18next";
 
-import { createGlQuad } from "@/shared/lib/glQuad";
-
 // 7. Static Data
-import { landingProjects } from "../static/landingData";
-
-type Project = (typeof landingProjects)[number];
+import { landingProjects, landingSkills } from "../static/landingData";
 
 interface ProjectText {
   category: string;
   description: string;
 }
 
-interface CardProps {
-  readonly project: Project;
+// One deep tint per project, in landingProjects order. All keep white text readable.
+const TINTS = ["#13235c", "#2a1457", "#06382f", "#4a1533", "#3d2607", "#0b3348", "#23390c", "#44150f"];
+const tile = "relative overflow-hidden rounded-xl border border-white/10 bg-black/30";
+const reveal = {
+  hidden: { opacity: 0, y: 70, clipPath: "inset(30% 0 0 0 round 12px)" },
+  shown: { opacity: 1, y: 0, clipPath: "inset(0% 0 0 0 round 12px)" },
+};
+
+interface RowProps {
+  readonly project: (typeof landingProjects)[number];
   readonly text: ProjectText;
-  readonly index: number;
+  readonly tint: string;
 }
 
-function CardBody({ project, text, index }: CardProps) {
-  return (
-    <>
-      <div className="relative aspect-[2/1] overflow-hidden rounded-xl border border-surface-border bg-neutral-900">
-        <Image
-          src={project.image}
-          alt={project.title}
-          fill
-          sizes="(min-width: 768px) 60vw, 100vw"
-          className="object-contain transition duration-700 ease-smooth group-hover:scale-105 motion-reduce:transition-none"
-        />
-      </div>
-      <div className="mt-5 flex gap-4">
-        <span className="font-mono text-sm text-brand">{String(index + 1).padStart(2, "0")}</span>
-        <div>
-          <p className="font-mono text-xs uppercase tracking-widest text-neutral-300">{text.category}</p>
-          <h3 className="mt-1 text-2xl text-foreground sm:text-4xl">{project.title}</h3>
-          <p className="mt-2 max-w-lg text-sm text-neutral-300">{text.description}</p>
-          <p className="mt-2 text-xs text-brand">{project.tags.join(" · ")}</p>
-        </div>
-      </div>
-    </>
-  );
-}
-
-/** One card on a curved wall: it turns away as it leaves the centre of the screen. */
-function WallCard({ x, bend, ...props }: CardProps & { x: MotionValue<number>; bend: MotionValue<number> }) {
+function Row({ project, text, tint }: RowProps) {
   const ref = useRef<HTMLElement>(null);
-  const rotateY = useTransform(x, () => {
-    const rect = ref.current?.getBoundingClientRect();
-    if (!rect) return 0;
-    const off = (rect.left + rect.width / 2) / window.innerWidth - 0.5;
-    return Math.max(-1, Math.min(1, off)) * -22;
-  });
+  // Tinted while the row crosses the middle of the screen.
+  const current = useInView(ref, { margin: "-45% 0px -45% 0px" });
+  const icons = landingSkills.filter((skill) => project.tags.includes(skill.label));
 
   return (
-    <article ref={ref} className="group w-[min(58vw,860px)] shrink-0 [perspective:1400px]">
-      <motion.div style={{ rotateY, skewY: bend }}>
-        <CardBody {...props} />
-      </motion.div>
-    </article>
-  );
-}
-
-/** Vertical scroll drives a horizontal track while the section stays pinned. */
-function Gallery({ texts }: { readonly texts: ProjectText[] }) {
-  const section = useRef<HTMLDivElement>(null);
-  const track = useRef<HTMLDivElement>(null);
-  const [distance, setDistance] = useState(0);
-  const { scrollYProgress } = useScroll({ target: section, offset: ["start start", "end end"] });
-  const x = useTransform(scrollYProgress, (p) => -p * distance);
-  const velocity = useSpring(useVelocity(x), { stiffness: 200, damping: 40 });
-  const bend = useTransform(velocity, [-3000, 3000], [-3, 3]);
-
-  useEffect(() => {
-    const measure = () => setDistance((track.current?.scrollWidth ?? 0) - window.innerWidth);
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, []);
-
-  return (
-    <div ref={section} style={{ height: `calc(100vh + ${distance}px)` }}>
-      <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
-        <motion.div ref={track} style={{ x }} className="flex w-max gap-12 px-[8vw]">
-          {landingProjects.map((project, index) => (
-            <WallCard key={project.title} project={project} text={texts[index]} index={index} x={x} bend={bend} />
-          ))}
-        </motion.div>
-        <motion.div style={{ scaleX: scrollYProgress }} className="mx-[8vw] mt-10 h-px origin-left bg-brand" />
-      </div>
-    </div>
-  );
-}
-
-const liquid = `
-  uniform sampler2D uFrom, uTo;
-  uniform float uMix, uTime;
-  void main() {
-    float wobble = sin(vUv.y * 14. + uTime * 4.) * cos(vUv.x * 9. + uTime * 3.);
-    float force = sin(uMix * 3.14159);
-    vec2 shift = vec2(wobble, wobble * 0.6) * (force * 0.08 + 0.004);
-    vec4 from = texture2D(uFrom, vUv + shift * uMix);
-    vec4 to = texture2D(uTo, vUv - shift * (1. - uMix));
-    gl_FragColor = mix(from, to, smoothstep(0., 1., uMix + wobble * 0.2 * force));
-  }
-`;
-
-/** Floating preview that melts from one screenshot into the next. */
-function LiquidPreview({ active, previous }: { readonly active: number; readonly previous: number }) {
-  const ref = useRef<HTMLCanvasElement>(null);
-  const quad = useRef<ReturnType<typeof createGlQuad>>(null);
-  const images = useRef<HTMLImageElement[]>([]);
-
-  useEffect(() => {
-    quad.current = createGlQuad(ref.current!, liquid);
-    images.current = landingProjects.map((project) => {
-      const image = new window.Image();
-      image.src = project.image;
-      return image;
-    });
-  }, []);
-
-  useEffect(() => {
-    let frame = 0;
-    let start = 0;
-    let loaded = false;
-    const tick = (now: number) => {
-      const from = images.current[previous];
-      const to = images.current[active];
-      const gl = quad.current;
-      if (gl && from?.complete && to?.complete) {
-        if (!loaded) {
-          gl.texture("uFrom", 0, from);
-          gl.texture("uTo", 1, to);
-          loaded = true;
-          start = now;
-        }
-        gl.set("uMix", Math.min((now - start) / 700, 1));
-        gl.set("uTime", now / 1000);
-        gl.draw();
-      }
-      frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [active, previous]);
-
-  return <canvas ref={ref} width={1120} height={560} className="w-full rounded-xl border border-surface-border shadow-card" />;
-}
-
-/** Big title index; the preview follows the mouse. */
-function List({ texts }: { readonly texts: ProjectText[] }) {
-  const [{ active, previous }, setPick] = useState({ active: 0, previous: 0 });
-  const [open, setOpen] = useState(false);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 180, damping: 24 });
-  const sy = useSpring(y, { stiffness: 180, damping: 24 });
-
-  const pick = (index: number) => {
-    setOpen(true);
-    setPick((s) => (s.active === index ? s : { active: index, previous: s.active }));
-  };
-
-  return (
-    <div
-      className="relative mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 xl:px-20"
-      onPointerMove={(e) => {
-        const rect = e.currentTarget.getBoundingClientRect();
-        x.set(Math.min(e.clientX - rect.left + 160, rect.width - 580));
-        y.set(e.clientY - rect.top - 140);
-      }}
-      onPointerLeave={() => setOpen(false)}
+    <article
+      ref={ref}
+      style={{ backgroundColor: current ? tint : "transparent" }}
+      className="group border-t border-surface-border transition-colors duration-700"
     >
-      <ul>
-        {landingProjects.map((project, index) => (
-          <li
-            key={project.title}
-            tabIndex={0}
-            onPointerEnter={() => pick(index)}
-            onFocus={(e) => {
-              x.set(e.currentTarget.offsetWidth - 560);
-              y.set(e.currentTarget.offsetTop - 100);
-              pick(index);
-            }}
-            onBlur={() => setOpen(false)}
-            className={`group border-b border-surface-border py-6 transition-opacity duration-300 ${
-              open && active !== index ? "opacity-30" : ""
-            }`}
-          >
-            <div className="flex flex-wrap items-baseline justify-between gap-2 transition-transform duration-500 ease-smooth group-hover:translate-x-4 motion-reduce:transform-none">
-              <h3 className="text-4xl font-thin text-foreground sm:text-6xl">{project.title}</h3>
-              <p className="font-mono text-xs uppercase tracking-widest text-brand">{texts[index].category}</p>
-            </div>
-            <p className="mt-2 max-w-md text-sm text-neutral-300">{texts[index].description}</p>
-            <div className="relative mt-4 aspect-[2/1] overflow-hidden rounded-xl border border-surface-border lg:hidden">
-              <Image src={project.image} alt={project.title} fill sizes="100vw" className="object-contain" />
-            </div>
-          </li>
-        ))}
-      </ul>
+      <div className="px-6 py-10 sm:px-10 lg:px-12">
+        <div className="grid gap-4 md:grid-cols-[1fr_1.4fr_0.8fr] md:gap-10">
+          <h3 className="text-3xl text-foreground sm:text-4xl">{project.title}</h3>
+          <p className="max-w-md text-lg leading-relaxed text-neutral-100 sm:text-xl">{text.description}</p>
+          <ul className="text-xs font-semibold uppercase leading-relaxed tracking-wide text-neutral-100 md:justify-self-end">
+            {project.tags.map((tag) => (
+              <li key={tag}>{tag}</li>
+            ))}
+            <li className="mt-4">{text.category}</li>
+          </ul>
+        </div>
 
-      <motion.div
-        aria-hidden="true"
-        style={{ x: sx, y: sy }}
-        animate={{ opacity: open ? 1 : 0, scale: open ? 1 : 0.85 }}
-        className="pointer-events-none absolute left-0 top-0 z-10 hidden w-[560px] lg:block"
-      >
-        <LiquidPreview active={active} previous={previous} />
-      </motion.div>
-    </div>
+        <motion.div
+          initial="hidden"
+          whileInView="shown"
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ staggerChildren: 0.12 }}
+          className="mt-8 grid gap-4 md:grid-cols-[1.85fr_1fr_1fr]"
+        >
+          <motion.div variants={reveal} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }} className={`${tile} aspect-[2/1] self-start`}>
+            <Image src={project.image} alt={project.title} fill sizes="(min-width: 768px) 48vw, 100vw" className="object-cover object-top transition-transform duration-1000 ease-smooth group-hover:scale-105 motion-reduce:transform-none" />
+          </motion.div>
+          {/* Close-up of the same screenshot, slowly panning on hover. */}
+          <motion.div variants={reveal} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }} className={`${tile} hidden aspect-[4/3] md:block`}>
+            <Image src={project.image} alt="" fill sizes="60vw" className="scale-[2.2] object-cover transition-all duration-[4000ms] ease-out [object-position:20%_30%] [transform-origin:25%_30%] group-hover:[transform-origin:70%_60%] motion-reduce:transition-none" />
+          </motion.div>
+          <motion.div variants={reveal} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }} className={`${tile} hidden aspect-[4/3] items-center justify-center md:flex`}>
+            <span aria-hidden="true" className="absolute size-40 animate-[spin_18s_linear_infinite] rounded-full border border-dashed border-white/30 motion-reduce:animate-none" />
+            <span aria-hidden="true" className="absolute size-56 animate-[spin_30s_linear_infinite_reverse] rounded-full border border-white/10 border-t-brand motion-reduce:animate-none" />
+            <span className="relative flex gap-3">
+              {icons.length > 0 ? (
+                icons.map((skill) => (
+                  <span key={skill.label} className="relative size-9">
+                    <Image src={skill.icon} alt="" fill className="object-contain" />
+                  </span>
+                ))
+              ) : (
+                <span className="font-mono text-sm uppercase text-neutral-100">{project.tags[0]}</span>
+              )}
+            </span>
+          </motion.div>
+        </motion.div>
+      </div>
+    </article>
   );
 }
 
 export default function LandingProjects() {
   const { t } = useTranslation("common");
   const texts = t("work.projects", { returnObjects: true }) as ProjectText[];
-  const reduced = useReducedMotion();
-  const [view, setView] = useState<"gallery" | "list">("gallery");
-  const [wide, setWide] = useState(false);
-
-  useEffect(() => {
-    const query = window.matchMedia("(min-width: 768px)");
-    const update = () => setWide(query.matches);
-    update();
-    query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
-  }, []);
 
   return (
-    <div className="mt-24">
-      <div role="group" className="mx-auto mb-6 flex max-w-7xl gap-2 px-6 sm:px-8 lg:px-12 xl:px-20">
-        {(["gallery", "list"] as const).map((key) => (
-          <button
-            key={key}
-            type="button"
-            aria-pressed={view === key}
-            onClick={() => setView(key)}
-            className={`rounded-full border px-5 py-2 text-sm transition-colors ${
-              view === key ? "border-brand bg-brand text-neutral-950" : "border-surface-border text-neutral-300 hover:text-foreground"
-            }`}
-          >
-            {t(`work.view.${key}`)}
-          </button>
-        ))}
-      </div>
-
-      {view === "list" ? (
-        <List texts={texts} />
-      ) : wide && !reduced ? (
-        <Gallery texts={texts} />
-      ) : (
-        <div className="space-y-14 px-6 sm:px-8">
-          {landingProjects.map((project, index) => (
-            <motion.article
-              key={project.title}
-              initial={{ opacity: 0, y: 60 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="group"
-            >
-              <CardBody project={project} text={texts[index]} index={index} />
-            </motion.article>
-          ))}
-        </div>
-      )}
+    <div className="mt-24 border-b border-surface-border">
+      {landingProjects.map((project, index) => (
+        <Row key={project.title} project={project} text={texts[index]} tint={TINTS[index % TINTS.length]} />
+      ))}
     </div>
   );
 }

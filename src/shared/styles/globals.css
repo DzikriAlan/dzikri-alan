@@ -74,9 +74,10 @@
   }
 }
 
-/* Green before JS runs; the CSS animation removes it even if JS never does. */
+/* Dark before JS runs; the CSS animation removes it even if JS never does. */
 .preloader {
-  @apply pointer-events-none fixed inset-0 z-[100] bg-brand;
+  @apply pointer-events-none fixed inset-0 z-[100];
+  background: #03100e;
   animation: preloader-failsafe 0s 6s forwards;
 }
 
