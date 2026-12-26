@@ -1,7 +1,7 @@
 "use client";
 
 // 1. Import External Library
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
@@ -13,28 +13,58 @@ import Shot from "./shot";
 // 7. Static Data
 import { caseStudies, type ProjectText } from "../static/caseStudies";
 
+// Phones and tablets have no hover, so rows open by scrolling and close by tapping.
+const TOUCH_QUERY = "(max-width: 767px), (hover: none)";
+
 export default function LandingProjects() {
   const { t } = useTranslation("common");
   const texts = t("work.projects", { returnObjects: true }) as ProjectText[];
-  const [open, setOpen] = useState(-1);
+  const [open, setOpen] = useState<number[]>([]);
+  const list = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!window.matchMedia(TOUCH_QUERY).matches) return;
+    const rows = Array.from(list.current?.children ?? []);
+    // Each row opens once and stays open: closing others would make the page jump mid-scroll,
+    // and watching it again would undo a tap that closed it.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          observer.unobserve(entry.target);
+          setOpen((current) => [...current, rows.indexOf(entry.target)]);
+        });
+      },
+      { rootMargin: "-25% 0px -35% 0px" },
+    );
+    rows.forEach((row) => observer.observe(row));
+    return () => observer.disconnect();
+  }, []);
+
+  const handleClick = (index: number, byPointer: boolean) => {
+    // A mouse user already has the row open from hovering it.
+    if (byPointer && !window.matchMedia(TOUCH_QUERY).matches) return setOpen([index]);
+    setOpen((current) => (current.includes(index) ? current.filter((item) => item !== index) : [...current, index]));
+  };
 
   return (
-    <div onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(-1)} className="mt-24 border-b border-white/15">
+    <div ref={list} onPointerLeave={(e) => e.pointerType === "mouse" && setOpen([])} className="mt-24 border-b border-white/15">
       {caseStudies.map((study, index) => {
-        const isOpen = open === index;
+        const isOpen = open.includes(index);
         return (
           <article
             key={study.slug}
             // Pointer move, not enter: rows shifting under a still cursor must not reopen others.
-            onPointerMove={(e) => e.pointerType === "mouse" && setOpen(index)}
+            onPointerMove={(e) => e.pointerType === "mouse" && !(open.length === 1 && isOpen) && setOpen([index])}
             style={isOpen ? { backgroundColor: study.color, color: study.ink } : { color: "#ffffff" }}
             className="border-t border-white/15 py-10 transition-colors duration-500 sm:py-12"
           >
             <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 xl:px-20">
-            <div className="grid gap-5 md:grid-cols-[1fr_1.5fr_220px] md:gap-10">
+            {/* The title button handles keyboards; its click bubbles here like any other tap. */}
+            <div onClick={(e) => handleClick(index, e.detail > 0)} className="grid cursor-pointer gap-5 md:grid-cols-[1fr_1.5fr_220px] md:gap-10">
               <div className="flex flex-col items-start justify-between gap-6">
                 <h3 className="text-[28px] font-medium leading-snug">
-                  <button type="button" aria-expanded={isOpen} onClick={() => setOpen(index)} onFocus={() => setOpen(index)} className="text-left">
+                  <button type="button" aria-expanded={isOpen} className="text-left">
                     {study.title}
                   </button>
                 </h3>
