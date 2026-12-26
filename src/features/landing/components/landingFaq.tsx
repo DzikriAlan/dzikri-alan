@@ -2,84 +2,47 @@
 
 // 1. Import External Library
 import { useState } from "react";
+import { Plus } from "lucide-react";
 import { useTranslation } from "next-i18next";
 
 // 5. Import Reusable Component
-import ParticleFieldLazy from "@/shared/components/ParticleFieldLazy";
-import { PARTICLE_THEME } from "@/shared/components/ParticleField";
-
-interface FaqItem {
-  question: string;
-  answer: string;
-}
+import Reveal from "@/shared/components/Reveal";
 
 export default function LandingFaq() {
   // 8. State
   const { t } = useTranslation("common");
-  const landingFaqs = t("faq.items", { returnObjects: true }) as FaqItem[];
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-
-  // 11. Methods / Handlers
-  const handleToggle = (index: number) => {
-    setActiveIndex((current) => (current === index ? null : index));
-  };
+  const items = t("faq.items", { returnObjects: true }) as { question: string; answer: string }[];
+  const [active, setActive] = useState<number | null>(null);
 
   return (
-    <section id="faq" className="relative scroll-mt-28 overflow-hidden py-20">
-      <ParticleFieldLazy
-        {...PARTICLE_THEME}
-        density={700}
-        speed={0.4}
-        particleSize={0.022}
-        withCube
-        cubeSeed={3}
-      />
-      <div className="relative z-10 mx-auto max-w-3xl px-6 sm:px-8 lg:px-12 xl:px-20">
-        <p className="mb-6 font-mono text-sm uppercase tracking-widest text-neutral-200 [text-shadow:0_0_12px_rgba(229,229,229,0.6)]">
-          {t("faq.eyebrow")}
-        </p>
-
-        <div onMouseLeave={() => setHoveredIndex(null)}>
-          {landingFaqs.map((faq, index) => {
-            const isActive = activeIndex === index;
-            const isDimmed = hoveredIndex !== null && hoveredIndex !== index;
+    <section id="faq" className="bg-paper px-5 pb-24 pt-14 text-neutral-950 sm:px-10 sm:pb-32">
+      <Reveal className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1fr_2.2fr]">
+        <p className="text-xs font-semibold uppercase tracking-widest">{t("faq.eyebrow")} /</p>
+        <div className="border-b border-neutral-950/20">
+          {items.map((faq, index) => {
+            const open = active === index;
 
             return (
-              <div
-                key={faq.question}
-                onMouseEnter={() => setHoveredIndex(index)}
-                className="border-t border-surface-border/60 transition-opacity duration-300 first:border-t-0"
-                style={{ opacity: isDimmed ? 0.35 : 1 }}
-              >
+              <div key={faq.question} className="border-t border-neutral-950/20">
                 <button
                   type="button"
-                  onClick={() => handleToggle(index)}
-                  aria-expanded={isActive}
-                  className="flex w-full items-baseline gap-4 py-3 text-left"
+                  onClick={() => setActive(open ? null : index)}
+                  aria-expanded={open}
+                  className="flex w-full items-center justify-between gap-6 py-5 text-left text-xl tracking-tight sm:text-2xl"
                 >
-                  <span className="font-mono text-sm text-neutral-500">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <p
-                    className={`text-xl sm:text-2xl ${
-                      isActive ? "text-foreground" : "text-neutral-200"
-                    }`}
-                  >
-                    {faq.question}
-                  </p>
+                  {faq.question}
+                  <Plus className={`size-5 shrink-0 transition-transform duration-500 ${open ? "rotate-45" : ""}`} />
                 </button>
-
-                {isActive && (
-                  <p className="max-w-2xl pb-4 pl-10 text-sm text-neutral-300 sm:text-base">
-                    {faq.answer}
-                  </p>
-                )}
+                <div className={`grid transition-all duration-500 ease-smooth ${open ? "grid-rows-[1fr]" : "invisible grid-rows-[0fr]"}`}>
+                  <div className="overflow-hidden">
+                    <p className="max-w-2xl pb-6">{faq.answer}</p>
+                  </div>
+                </div>
               </div>
             );
           })}
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

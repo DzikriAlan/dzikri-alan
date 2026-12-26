@@ -28,14 +28,7 @@
   "overview": {
     "introTitle": "Fullstack Developer berpengalaman membawa produk dari konsep hingga peluncuran.",
     "introDescription": "Jika Anda ingin membangun produk web yang skalabel dan berbasis AI, hubungi saya untuk membahas kebutuhan Anda lebih lanjut.",
-    "sayHello": "Say hello",
-    "showTestimonialFrom": "Tampilkan testimoni dari {{name}}",
-    "previousTestimonial": "Testimoni sebelumnya",
-    "nextTestimonial": "Testimoni berikutnya",
-    "skillCardTitle": "Fullstack Engineering",
-    "skillCardDescription": "Membangun produk yang skalabel dan mudah dirawat dengan Vue, Nuxt, Next.js, React, Express, PostgreSQL, dan MySQL.",
-    "aiCardTitle": "Spesialis Aplikasi AI Fullstack",
-    "aiCardDescription": "Prompt dan context engineering, integrasi LLM, serta pembuatan kode berbasis AI untuk antarmuka chat, pencarian semantik, dan MCP server."
+    "sayHello": "Say hello"
   },
   "work": {
     "case": {
@@ -111,7 +104,7 @@
       },
       {
         "question": "Bisakah saya lihat portofolio Anda lebih lanjut?",
-        "answer": "Tentu — lihat bagian Pengalaman & Proyek di atas untuk studi kasus seperti Kazee Smartboard, AI Search, dan LSP Exam System, atau hubungi saya langsung untuk penjelasan yang lebih mendalam."
+        "answer": "Tentu — lihat bagian Proyek di atas untuk studi kasus seperti Kazee Smartboard, AI Search, dan LSP Exam System, atau hubungi saya langsung untuk penjelasan yang lebih mendalam."
       },
       {
         "question": "Bagaimana cara memulai proyek baru dengan Anda?",
@@ -120,14 +113,41 @@
     ]
   },
   "footer": {
-    "heading": "Saatnya membangun proyek web berikutnya. Mari bekerja sama dan wujudkan kesuksesan."
+    "heading": "Saatnya membangun proyek web berikutnya. Mari bekerja sama dan wujudkan kesuksesan.",
+    "start": "Mulai Proyek"
   },
   "testimonials": [
     {
-      "quote": "Saya punya pengalaman yang sangat baik bekerja dengan Dzikri. Ia konsisten menghasilkan pekerjaan yang rapi dan berkualitas tinggi serta menunjukkan kemampuan teknis yang kuat. Komunikasinya selalu jelas dan profesional, membuat kolaborasi berjalan lancar dan efisien. Dzikri dapat diandalkan, mudah diajak bekerja sama, dan selalu berkomitmen memberikan hasil terbaik. Saya sangat merekomendasikannya untuk tim atau proyek apa pun."
+      "quote": "Saya punya pengalaman yang sangat baik bekerja dengan Dzikri. Ia konsisten menghasilkan pekerjaan yang rapi dan berkualitas tinggi serta menunjukkan kemampuan teknis yang kuat. Komunikasinya selalu jelas dan profesional, membuat kolaborasi berjalan lancar dan efisien. Dzikri dapat diandalkan, mudah diajak bekerja sama, dan selalu berkomitmen memberikan hasil terbaik. Saya sangat merekomendasikannya untuk tim atau proyek apa pun.",
+      "highlight": "Ia konsisten menghasilkan pekerjaan yang rapi dan berkualitas tinggi."
     },
     {
-      "quote": "Ia memiliki rasa ingin tahu yang tinggi dan selalu bersemangat untuk belajar dan berkembang. Kemampuan frontend-nya sangat baik, dan ia juga mampu menjadi full-stack engineer yang andal. Ia mudah diajak bekerja sama, menjadi rekan tim yang efektif, dan bahkan dalam situasi yang penuh tekanan, ia membantu menjaga diskusi tetap tenang dan produktif. Selain itu, ia memiliki rasa tanggung jawab yang kuat—begitu ia mengambil tanggung jawab atas sesuatu, ia memastikan hal itu terselesaikan dengan baik.\n\nSaya yakin ia akan terus berkembang menjadi engineer yang semakin kuat dan menyeluruh di masa depan."
+      "quote": "Ia memiliki rasa ingin tahu yang tinggi dan selalu bersemangat untuk belajar dan berkembang. Kemampuan frontend-nya sangat baik, dan ia juga mampu menjadi full-stack engineer yang andal. Ia mudah diajak bekerja sama, menjadi rekan tim yang efektif, dan bahkan dalam situasi yang penuh tekanan, ia membantu menjaga diskusi tetap tenang dan produktif. Selain itu, ia memiliki rasa tanggung jawab yang kuat—begitu ia mengambil tanggung jawab atas sesuatu, ia memastikan hal itu terselesaikan dengan baik.\n\nSaya yakin ia akan terus berkembang menjadi engineer yang semakin kuat dan menyeluruh di masa depan.",
+      "highlight": "Begitu ia mengambil tanggung jawab atas sesuatu, ia memastikan hal itu terselesaikan dengan baik."
     }
-  ]
+  ],
+  "testimonialHeading": "Bekerja bersama saya",
+  "capabilities": {
+    "eyebrow": "Kemampuan",
+    "items": [
+      {
+        "title": "Antarmuka",
+        "description": "Antarmuka yang cepat dan mudah dirawat untuk produk digital end-to-end, dari landing page sampai dashboard di belakangnya."
+      },
+      {
+        "title": "Backend & Data",
+        "description": "API, database, dan deployment yang tetap konsisten seiring produk bertumbuh."
+      },
+      {
+        "title": "Aplikasi AI",
+        "description": "Antarmuka chat, pencarian semantik, dan alur kerja berbasis AI, didukung prompt dan context engineering."
+      },
+      {
+        "title": "Real-time & Peta",
+        "description": "Data streaming langsung dan visualisasi geospasial untuk dashboard monitoring."
+      }
+    ]
+  },
+  "testimonialMore": "Baca catatan lengkap",
+  "testimonialLess": "Tutup catatan lengkap"
 }

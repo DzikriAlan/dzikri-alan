@@ -5,10 +5,6 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { useTranslation } from "next-i18next";
 
-// 5. Import Reusable Component
-import ParticleFieldLazy from "@/shared/components/ParticleFieldLazy";
-import { PARTICLE_THEME } from "@/shared/components/ParticleField";
-
 interface WordProps {
   readonly children: string;
   readonly progress: MotionValue<number>;
@@ -47,33 +43,18 @@ export default function LandingStrategy() {
   const totalWords = wordCursor;
 
   return (
-    <section id="strategy" className="relative scroll-mt-28 overflow-hidden py-20 sm:py-28">
-      <ParticleFieldLazy
-        {...PARTICLE_THEME}
-        density={700}
-        speed={0.4}
-        particleSize={0.022}
-        withCube
-        cubeSeed={2}
-      />
-      <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 xl:px-20">
-        <p className="mb-10 font-mono text-sm font-medium uppercase tracking-widest text-neutral-200 [text-shadow:0_0_12px_rgba(229,229,229,0.6)]">
-          {t("strategy.eyebrow")}
-        </p>
+    <section id="overview" className="scroll-mt-28 px-5 py-24 sm:px-10 sm:py-40">
+      <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1fr_2.2fr]">
+        <p className="text-xs font-semibold uppercase tracking-widest text-neutral-400">{t("strategy.eyebrow")}</p>
 
         <div ref={containerRef} className="space-y-8">
           {wordParagraphs.map((words) => (
             <p
               key={words[0].word + words[0].index}
-              className="flex flex-wrap text-2xl font-light leading-relaxed sm:text-3xl lg:text-4xl"
+              className="flex flex-wrap text-2xl leading-snug tracking-tight sm:text-3xl lg:text-[2.6rem]"
             >
               {words.map(({ word, index }) => (
-                <Word
-                  key={index}
-                  progress={scrollYProgress}
-                  index={index}
-                  totalWords={totalWords}
-                >
+                <Word key={index} progress={scrollYProgress} index={index} totalWords={totalWords}>
                   {word}
                 </Word>
               ))}

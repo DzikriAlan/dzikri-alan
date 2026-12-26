@@ -1,11 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Dancing_Script } from "next/font/google";
 
 import { createGlQuad } from "@/shared/lib/glQuad";
-
-const script = Dancing_Script({ subsets: ["latin"], weight: "700" });
+import { signature as script } from "@/shared/lib/signatureFont";
 
 const NAME = "Dzikri Alan";
 const WRITE_MS = 1700;
@@ -113,11 +111,15 @@ export default function Preloader() {
     const root = document.documentElement;
     const forget = () => (history.scrollRestoration = "manual");
     forget();
+    // A leftover #section would make the browser or router jump there.
+    if (window.location.hash) window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
     window.scrollTo(0, 0);
     root.style.overflow = "hidden";
     root.style.scrollbarGutter = "stable";
 
     return () => {
+      // The user could not scroll meanwhile, so any offset now came from a hash jump.
+      window.scrollTo({ top: 0, behavior: "instant" });
       root.style.overflow = "";
       root.style.scrollbarGutter = "";
       history.scrollRestoration = "auto";

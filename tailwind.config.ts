@@ -52,6 +52,7 @@ const config: Config = {
         },
 
         // === Glass Card ===
+        paper: "#F4EAE8",
         surface: {
           DEFAULT: "#0E0E0E",
           elevated: "#121212",

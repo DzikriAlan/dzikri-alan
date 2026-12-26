@@ -28,14 +28,7 @@
   "overview": {
     "introTitle": "Fullstack Developer experienced in taking products from concept to launch.",
     "introDescription": "If you're looking to build a scalable, AI-driven web product, get in touch to discuss your requirements with me in more detail.",
-    "sayHello": "Say hello",
-    "showTestimonialFrom": "Show testimonial from {{name}}",
-    "previousTestimonial": "Previous testimonial",
-    "nextTestimonial": "Next testimonial",
-    "skillCardTitle": "Fullstack Engineering",
-    "skillCardDescription": "Building scalable, maintainable products with Vue, Nuxt, Next.js, React, Express, PostgreSQL, and MySQL.",
-    "aiCardTitle": "Fullstack AI Application Specialist",
-    "aiCardDescription": "Prompt and context engineering, LLM integration, and AI-driven code generation across chat interfaces, semantic search, and MCP servers."
+    "sayHello": "Say hello"
   },
   "work": {
     "case": {
@@ -111,7 +104,7 @@
       },
       {
         "question": "Can I see more of your work?",
-        "answer": "Yes — check the Experience & Projects section above for case studies like Kazee Smartboard, AI Search, and the LSP Exam System, or reach out directly for a deeper walkthrough."
+        "answer": "Yes — check the Projects section above for case studies like Kazee Smartboard, AI Search, and the LSP Exam System, or reach out directly for a deeper walkthrough."
       },
       {
         "question": "How can I start a new project?",
@@ -120,14 +113,41 @@
     ]
   },
   "footer": {
-    "heading": "It's time to build your next web project. Let's work together and deliver success."
+    "heading": "It's time to build your next web project. Let's work together and deliver success.",
+    "start": "Start a Project"
   },
   "testimonials": [
     {
-      "quote": "I had a great experience working with Dzikri. He consistently delivered clean, high-quality work and demonstrated strong technical skills. Communication was always clear and professional, making collaboration smooth and efficient. Dzikri is reliable, easy to work with, and always committed to delivering the best results. I highly recommend him for any team or project."
+      "quote": "I had a great experience working with Dzikri. He consistently delivered clean, high-quality work and demonstrated strong technical skills. Communication was always clear and professional, making collaboration smooth and efficient. Dzikri is reliable, easy to work with, and always committed to delivering the best results. I highly recommend him for any team or project.",
+      "highlight": "He consistently delivered clean, high-quality work."
     },
     {
-      "quote": "He has a strong sense of curiosity and is always eager to learn and grow. His frontend skills are excellent, and he's also a capable full-stack engineer. He's easy to work with, an effective team player, and even in high-pressure situations, he helps keep discussions calm and productive. On top of that, he has a strong sense of ownership—once he takes responsibility for something, he makes sure it's delivered well.\n\nI'm confident he'll continue to grow and become an even stronger, well-rounded engineer in the future."
+      "quote": "He has a strong sense of curiosity and is always eager to learn and grow. His frontend skills are excellent, and he's also a capable full-stack engineer. He's easy to work with, an effective team player, and even in high-pressure situations, he helps keep discussions calm and productive. On top of that, he has a strong sense of ownership—once he takes responsibility for something, he makes sure it's delivered well.\n\nI'm confident he'll continue to grow and become an even stronger, well-rounded engineer in the future.",
+      "highlight": "Once he takes responsibility for something, he makes sure it's delivered well."
     }
-  ]
+  ],
+  "testimonialHeading": "Working with me",
+  "capabilities": {
+    "eyebrow": "Capabilities",
+    "items": [
+      {
+        "title": "Interfaces",
+        "description": "Fast, maintainable interfaces for end-to-end digital products, from the landing page to the dashboard behind it."
+      },
+      {
+        "title": "Backend & Data",
+        "description": "APIs, databases and deployment that stay consistent as the product grows."
+      },
+      {
+        "title": "AI Applications",
+        "description": "Chat interfaces, semantic search and AI-driven workflows, with prompt and context engineering behind them."
+      },
+      {
+        "title": "Real-time & Maps",
+        "description": "Live streaming data and geospatial visualisation for monitoring dashboards."
+      }
+    ]
+  },
+  "testimonialMore": "Read the full note",
+  "testimonialLess": "Hide the full note"
 }

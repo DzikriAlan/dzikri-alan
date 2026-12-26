@@ -11,7 +11,7 @@ export default function LandingMarquee() {
             {landingSkills.map((skill) => (
               <li key={skill.label} className="flex items-center gap-3 whitespace-nowrap text-2xl text-neutral-200">
                 <span className="relative size-7">
-                  <Image src={skill.icon} alt="" fill className="object-contain" />
+                  <Image src={skill.icon} alt="" fill className="object-contain grayscale" />
                 </span>
                 {skill.label}
               </li>

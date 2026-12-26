@@ -9,7 +9,8 @@ import LandingMarquee from "@/features/landing/components/landingMarquee";
 import Preloader from "@/shared/components/Preloader";
 import CursorRing from "@/shared/components/CursorRing";
 import LandingHero from "@/features/landing/components/landingHero";
-import LandingOverview from "@/features/landing/components/landingOverview";
+import LandingTestimonial from "@/features/landing/components/landingTestimonial";
+import LandingCapabilities from "@/features/landing/components/landingCapabilities";
 import LandingStrategy from "@/features/landing/components/landingStrategy";
 import LandingFaq from "@/features/landing/components/landingFaq";
 import LandingWork from "@/features/landing/components/landingWork";
@@ -36,9 +37,10 @@ const Home: NextPage = () => {
         <Navbar />
         <LandingHero />
         <LandingMarquee />
-        <LandingOverview />
-        <LandingWork />
         <LandingStrategy />
+        <LandingTestimonial />
+        <LandingWork />
+        <LandingCapabilities />
         <LandingFaq />
         <LandingFooter />
       </main>
