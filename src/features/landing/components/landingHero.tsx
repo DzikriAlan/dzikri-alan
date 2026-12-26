@@ -40,7 +40,7 @@ export default function LandingHero() {
                   className="inline-block"
                   initial={{ y: "110%", rotate: 8 }}
                   animate={{ y: 0, rotate: 0 }}
-                  transition={{ delay: 1.3 + i * 0.08, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ delay: 2.4 + i * 0.08, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
                 >
                   {word}
                 </motion.span>
@@ -48,7 +48,7 @@ export default function LandingHero() {
             ))}
           </h1>
 
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.9, duration: 0.8 }}>
+          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 3, duration: 0.8 }}>
             <p className="mt-6 max-w-md text-base text-neutral-200 sm:text-lg">{t("hero.subtitle")}</p>
             <Button asChild className="mt-8 rounded-full">
               <a href="#overview">{t("hero.cta")}</a>

@@ -6,6 +6,7 @@ import { useTranslation } from "next-i18next";
 
 // 5. Import Feature Components
 import LandingMarquee from "@/features/landing/components/landingMarquee";
+import Preloader from "@/shared/components/Preloader";
 import CursorRing from "@/shared/components/CursorRing";
 import LandingHero from "@/features/landing/components/landingHero";
 import LandingOverview from "@/features/landing/components/landingOverview";
@@ -29,9 +30,7 @@ const Home: NextPage = () => {
         <meta name="description" content={t("meta.description")} />
       </Head>
       <main className="min-h-screen bg-neutral-950">
-        <div aria-hidden="true" className="preloader">
-          <span>DzikriAlan</span>
-        </div>
+        <Preloader />
         <div aria-hidden="true" className="grain" />
         <CursorRing />
         <LanguageToggle />

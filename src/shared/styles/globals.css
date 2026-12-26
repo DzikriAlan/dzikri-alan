@@ -74,15 +74,14 @@
   }
 }
 
-/* CSS-only so the page still appears if JavaScript fails. */
+/* Green before JS runs; the CSS animation removes it even if JS never does. */
 .preloader {
-  @apply pointer-events-none fixed inset-0 z-[100] flex items-center justify-center bg-brand text-5xl text-neutral-950 sm:text-8xl;
-  animation: preloader-out 0.8s cubic-bezier(0.76, 0, 0.24, 1) 1s forwards;
+  @apply pointer-events-none fixed inset-0 z-[100] bg-brand;
+  animation: preloader-failsafe 0s 6s forwards;
 }
 
-@keyframes preloader-out {
+@keyframes preloader-failsafe {
   to {
-    transform: translateY(-100%);
     visibility: hidden;
   }
 }
