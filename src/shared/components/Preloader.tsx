@@ -14,6 +14,9 @@ const SPLASH_MS = 1500;
 // Play once per visit; coming back from a case study should not replay it.
 let played = false;
 
+/** Seconds page content should wait so it arrives as the water breaks apart. */
+export const introDelay = () => (played ? 0 : (WRITE_MS + 200) / 1000);
+
 // uInk holds the signature mask (white on black). Writing reveals it left to
 // right; splashing sends a ripple from the last stroke that breaks the sheet.
 const fragment = `
