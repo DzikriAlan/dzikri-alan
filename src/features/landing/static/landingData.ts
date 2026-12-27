@@ -66,9 +66,9 @@ export const landingProjects = [
 
 // Same order as i18n `capabilities.items`; each points at a project that used it.
 export const landingCapabilities = [
-  { tools: ["Vue.js", "Nuxt.js", "React", "Next.js", "TypeScript", "Tailwind CSS", "UI/UX design", "Motion graphics"], scene: "interfaces" as const, project: "Casetudy", slug: "casetudy" },
-  { tools: ["Node.js", "Express.js", "Laravel", "CodeIgniter", "PostgreSQL", "MySQL", "Docker"], scene: "backend" as const, project: "LSP Exam System", slug: "lsp-exam-system" },
-  { tools: ["Prompt engineering", "LLM integration", "Semantic search", "MCP servers"], scene: "ai" as const, project: "AI Search", slug: "ai-search" },
+  { tools: ["Vue.js", "Nuxt.js", "React", "Next.js", "TypeScript", "Tailwind CSS", "UI/UX design", "Motion graphics"], film: "skills-interfaces", label: "A sketch becomes a page, fits every screen, then moves", still: "/work/casetudy.webp", project: "Casetudy", slug: "casetudy" },
+  { tools: ["Node.js", "Express.js", "Laravel", "CodeIgniter", "PostgreSQL", "MySQL", "Docker"], film: "skills-backend", label: "The work behind an API: data design, code, tests, deployment, load and monitoring", still: "/work/lsp.webp", project: "LSP Exam System", slug: "lsp-exam-system" },
+  { tools: ["Prompt engineering", "LLM integration", "Semantic search", "MCP servers"], film: "skills-ai", label: "A question answered through semantic search, context and an automated workflow", still: "/work/aisearch.webp", project: "AI Search", slug: "ai-search" },
 ];
 
 // Quote text lives in the i18n translation files (`testimonials` array,

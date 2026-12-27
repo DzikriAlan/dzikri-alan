@@ -1,8 +1,7 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 
-import type { Scene } from "./motion/kit";
-import ProjectMotion from "./motion/ProjectMotion";
+import MotionFilm, { projectFilm, type Scene } from "./motion/MotionFilm";
 
 interface ShotProps {
   readonly src: string;
@@ -27,7 +26,7 @@ export default function Shot({ src, alt = "", zoom = 1, origin = "50% 50%", dela
       className={`relative overflow-hidden rounded-xl bg-black/30 ${className}`}
     >
       {motionScene ? (
-        <ProjectMotion {...motionScene} still={src} />
+        <MotionFilm name={projectFilm(motionScene.slug, motionScene.scene)} label={motionScene.slug.replace(/-/g, " ")} still={src} />
       ) : (
         <div className="absolute inset-0" style={{ transform: `scale(${zoom})`, transformOrigin: origin }}>
           <Image

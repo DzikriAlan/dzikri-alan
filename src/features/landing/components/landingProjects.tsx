@@ -3,16 +3,19 @@
 // 1. Import External Library
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useInView } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { useTranslation } from "next-i18next";
 
 // 5. Import Feature Components
+import { preloadFilms } from "./motion/MotionFilm";
 import Shot from "./shot";
 
 // 7. Static Data
 import { caseStudies, type ProjectText } from "../static/caseStudies";
 
+// The scenes a row shows; phones show only the first.
+const ROW_SCENES = ["flow", "title", "list"] as const;
 // Phones and tablets have no hover, so rows follow the scroll, and a tap opens or closes one.
 const TOUCH_QUERY = "(max-width: 767px), (hover: none)";
 
@@ -21,6 +24,11 @@ export default function LandingProjects() {
   const texts = t("work.projects", { returnObjects: true }) as ProjectText[];
   const [open, setOpen] = useState<number[]>([]);
   const list = useRef<HTMLDivElement>(null);
+  const near = useInView(list, { once: true, margin: "100% 0px" });
+
+  useEffect(() => {
+    if (near) preloadFilms(window.matchMedia("(min-width: 768px)").matches ? ROW_SCENES : ["flow"]);
+  }, [near]);
 
   useEffect(() => {
     if (!window.matchMedia(TOUCH_QUERY).matches) return;

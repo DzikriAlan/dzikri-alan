@@ -8,7 +8,7 @@ import { useTranslation } from "next-i18next";
 
 // 5. Import Feature Components
 import Shot from "@/features/landing/components/shot";
-import type { Scene } from "@/features/landing/components/motion/kit";
+import type { Scene } from "@/features/landing/components/motion/MotionFilm";
 import CursorRing from "@/shared/components/CursorRing";
 import Navbar from "@/shared/components/Navbar";
 

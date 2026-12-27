@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: Saans; font-weight: 400; src: url(/src/shared/fonts/saans/Saans-TRIAL-Regular.woff2); }
+  @font-face { font-family: Saans; font-weight: 500; src: url(/src/shared/fonts/saans/Saans-TRIAL-Medium.woff2); }
+  @font-face { font-family: Saans; font-weight: 600; src: url(/src/shared/fonts/saans/Saans-TRIAL-SemiBold.woff2); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fdfdff; color: #3c4257; font: 400 20px/1.2 Saans; overflow: hidden; -webkit-font-smoothing: antialiased; }
+  #stage, #stage div { position: absolute; }
+  #stage { inset: 0; overflow: hidden; }
+  .full { inset: 0; }
+  .line { left: 0; right: 0; display: flex; justify-content: center; align-items: center; letter-spacing: -0.035em; white-space: nowrap; }
+  #stage .line > * { position: relative; }
+  .key { background: linear-gradient(95deg, #3f63e6, #45a6ff); background-clip: text; color: transparent; padding: 0 0.04em 0.14em; margin-bottom: -0.14em; }
+  .caret { width: 0.07em; height: 1.15em; margin-left: 0.06em; background: #6b7185; flex: none; }
+  .tile { display: grid; place-items: center; color: #fff; }
+  .pill { display: flex; align-items: center; white-space: nowrap; border-radius: 999px; }
+  .plane path:first-child { fill: currentColor; }
+  .plane path { stroke-width: 1.4; }
+  .sheet { background: #fff; border-radius: 28px; box-shadow: 0 2px 6px #2a3f8014, 0 34px 90px -18px #3a5bd04d; }
+  .card { background: #f3f6fd; border-radius: 14px; color: #333a4d; }
+</style>
+<div id="stage"></div>
+<script type="module">await import(`./${new URLSearchParams(location.search).get("project")}.js`);</script>

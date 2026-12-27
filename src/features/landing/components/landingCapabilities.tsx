@@ -11,7 +11,7 @@ import Reveal from "@/shared/components/Reveal";
 import ShaderBackdrop from "@/shared/components/ShaderBackdrop";
 
 // 6. Feature Components
-import CapabilityMotion from "./motion/CapabilityMotion";
+import MotionFilm from "./motion/MotionFilm";
 
 // 7. Static Data
 import { landingCapabilities } from "../static/landingData";
@@ -41,7 +41,7 @@ export default function LandingCapabilities() {
         <ul className="border-b border-white/15">
           {items.map((item, index) => {
             const open = active === index;
-            const { tools, scene, project, slug } = landingCapabilities[index];
+            const { tools, film, label, still, project, slug } = landingCapabilities[index];
 
             return (
               <li
@@ -77,7 +77,7 @@ export default function LandingCapabilities() {
                       </div>
                       <Link href={`/work/${slug}`} className="group block">
                         <span className="relative block aspect-video overflow-hidden rounded-xl bg-neutral-950">
-                          {open && <CapabilityMotion capability={scene} />}
+                          {open && <MotionFilm name={film} label={label} still={still} />}
                         </span>
                         <span className="mt-3 flex items-center justify-between text-sm font-medium">
                           {project}
