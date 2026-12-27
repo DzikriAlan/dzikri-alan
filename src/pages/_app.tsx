@@ -3,7 +3,6 @@ import { Instrument_Serif, Inter_Tight } from "next/font/google";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { appWithTranslation } from "next-i18next";
-import ScreenFx from "@/shared/components/ScreenFx";
 import "@/shared/styles/globals.css";
 import "@/shared/lib/startAtTop";
 import nextI18NextConfig from "../../next-i18next.config";
@@ -27,7 +26,6 @@ function App({ Component, pageProps }: AppProps) {
         className={`${sans.variable} ${serif.variable} font-sans`}
       >
         <Component {...pageProps} />
-        <ScreenFx />
       </div>
       <ReactQueryDevtools initialIsOpen={false} />
     </QueryClientProvider>

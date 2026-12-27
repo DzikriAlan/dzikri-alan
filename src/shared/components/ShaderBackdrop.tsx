@@ -5,23 +5,19 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useInView, useReducedMotion } from "framer-motion";
 import * as THREE from "three";
 
-import { readDrops, rippleGlsl } from "@/shared/lib/ripple";
-
 const vertex = /* glsl */ `
   varying vec2 vUv;
   void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }
 `;
 
-// Vertical light columns that drift, bend toward the pointer and refract under the ripples.
+// Vertical light columns that drift and bend toward the pointer.
 const fragment = /* glsl */ `
   uniform float uTime;
   uniform vec2 uPointer;
-  uniform vec4 uBox;
-  ${rippleGlsl}
   varying vec2 vUv;
   float hash(float n) { return fract(sin(n) * 43758.5453); }
   void main() {
-    vec2 uv = vUv + ripple(uBox.xy + vec2(vUv.x, 1.0 - vUv.y) * uBox.zw) * vec2(-26.0, 26.0) / uBox.zw;
+    vec2 uv = vUv;
     float pull = exp(-6.0 * distance(uv, uPointer));
     float x = uv.x * 48.0 + sin(uv.y * 3.0 + uTime * 0.4) * 0.6 + pull * 2.5;
     float id = floor(x);
@@ -39,13 +35,7 @@ function Plane() {
   const material = useRef<THREE.ShaderMaterial>(null);
   const pointer = useRef(new THREE.Vector2(0.7, 0.6));
   const uniforms = useMemo(
-    () => ({
-      uTime: { value: 0 },
-      uPointer: { value: new THREE.Vector2(0.7, 0.6) },
-      uBox: { value: new THREE.Vector4(0, 0, 1, 1) },
-      uDrops: { value: readDrops().data },
-      uCount: { value: 0 },
-    }),
+    () => ({ uTime: { value: 0 }, uPointer: { value: new THREE.Vector2(0.7, 0.6) } }),
     [],
   );
 
@@ -65,9 +55,6 @@ function Plane() {
     if (!material.current) return;
     material.current.uniforms.uTime.value += delta;
     material.current.uniforms.uPointer.value.lerp(pointer.current, 0.06);
-    const box = canvas.getBoundingClientRect();
-    material.current.uniforms.uBox.value.set(box.left, box.top, box.width, box.height);
-    material.current.uniforms.uCount.value = readDrops().count;
   });
 
   return (
