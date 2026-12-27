@@ -32,7 +32,6 @@ const Home: NextPage = () => {
         <meta name="description" content={t("meta.description")} />
       </Head>
       <main className="min-h-screen bg-neutral-950">
-        <div aria-hidden="true" className="grain" />
         <CursorRing />
         <Navbar />
         <LandingHero />

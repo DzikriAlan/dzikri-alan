@@ -12,7 +12,7 @@ const [project, scene, out, stills] = process.argv.slice(2);
 const SIZES = { flow: [1280, 720], title: [960, 720], focus: [800, 800], list: [960, 720], press: [800, 800] };
 const WIDE = { interfaces: [1280, 720], backend: [1280, 720], ai: [1280, 720] }; // project "skills", the Capabilities section
 const FPS = 60;
-const START = 0.45; // past the loop's dip, so the poster (the first frame) already shows the product
+const START = { backend: 0.2 }; // where a film opens, 0.45 unless named: past the loop's dip, so the poster (the first frame) already shows the product
 const TYPES = { ".js": "text/javascript", ".html": "text/html", ".woff2": "font/woff2", ".webp": "image/webp" };
 fs.mkdirSync(out, { recursive: true });
 
@@ -54,7 +54,7 @@ for (const name of scene === "all" ? Object.keys(project === "skills" ? WIDE : S
     ffmpeg = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", FPS, "-c:v", "mjpeg", "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:v", "libx264", "-preset", "slow", "-crf", "23", "-movflags", "+faststart", path.join(out, `${project}-${name}.mp4`)].map(String), { stdio: ["pipe", "inherit", "inherit"] });
     sink = (jpg) => new Promise((done) => ffmpeg.stdin.write(jpg, done));
   }
-  const times = stills ? stills.split(",").map(Number) : Array.from({ length: 10 * FPS }, (_, i) => (i / FPS + START) % 10);
+  const times = stills ? stills.split(",").map(Number) : Array.from({ length: 10 * FPS }, (_, i) => (i / FPS + (START[name] ?? 0.45)) % 10);
   const run = async (expression) => {
     const { exceptionDetails } = await send("Runtime.evaluate", { expression, awaitPromise: true });
     if (exceptionDetails) throw new Error(exceptionDetails.exception?.description);

@@ -105,13 +105,13 @@ const SCENES = {
     // The world: six stops around a loop, 1300 x 860 apart, joined by the road the work travels.
     const air = wash(stage, [["-30%", "-50%", "#cfe6ffcc"], ["45%", "40%", "#c9f5e6a0"]]), world = el(stage, "", { left: 0, top: 0, transformOrigin: "0 0" }), GX = 1300, GY = 860, W = 990, C = [[0, 0], [1, 0], [2, 0], [2, 1], [1, 1], [0, 1]].map(([x, y]) => [x * GX, y * GY]);
     const road = wires(world, [`M${W + 30} 300H${GX - 30}`, `M${GX + W + 30} 300H${2 * GX - 30}`, `M${2 * GX + W / 2} 570V${GY - 40}`, `M${2 * GX - 30} ${GY + 300}H${GX + W + 30}`, `M${GX - 30} ${GY + 300}H${W + 30}`, `M${W / 2} ${GY - 40}V570`], "#8fbdf0", 12), cars = [0, 1, 2, 3, 4, 5].map(() => packet(world, BLUE, 44));
-    const stops = STOPS.map(([words, build], i) => { const at = el(world, "", { left: `${C[i][0]}px`, top: `${C[i][1]}px`, width: `${W}px`, height: "530px", zIndex: 1 }); head(at, i + 1, words); return build(at); }), TIME = [0, 1.25, 2.75, 4.25, 5.6, 6.85];
+    const stops = STOPS.map(([words, build], i) => { const at = el(world, "", { left: `${C[i][0]}px`, top: `${C[i][1]}px`, width: `${W}px`, height: "530px", zIndex: 1 }); head(at, i + 1, words); return build(at); }), TIME = [-0.25, 2.2, 3.55, 4.95, 6.15, 7.25]; // when each stop is reached; the first is already under way when the film opens
     const name = letters(stage, "Backend *& Data*", 470, 118, COOL), tag = letters(stage, "Designed, built, shipped, and kept running.", 618, 42, COOL);
     return (t) => {
-      air(t); const far = seg(t, 8.05, 8.7), i = Math.max(0, TIME.findIndex((s, j) => t < (TIME[j + 1] ?? 99) - 0.38)), k = i < 5 ? seg(t, TIME[i + 1] - 0.38, TIME[i + 1] + 0.12) : 0, [ax, ay] = C[i], [bx, by] = C[Math.min(5, i + 1)], pull = Math.sin(k * Math.PI);
+      air(t); const far = seg(t, 8.3, 8.95), i = Math.max(0, TIME.findIndex((s, j) => t < (TIME[j + 1] ?? 99) - 0.3)), k = i < 5 ? seg(t, TIME[i + 1] - 0.3, TIME[i + 1] + 0.12) : 0, [ax, ay] = C[i], [bx, by] = C[Math.min(5, i + 1)], pull = Math.sin(k * Math.PI);
       const fz = 0.27, z = mix(1.16 - pull * 0.3, fz, far), cx = mix(mix(ax, bx, k) + W / 2, GX + W / 2, far), cy = mix(mix(ay, by, k) + 258, GY / 2 + 262, far); world.style.transform = `translate(${w / 2 - cx * z}px, ${mix(h / 2, 236, far) - cy * z}px) scale(${z})`;
-      stops.forEach((run, j) => run(t > 8.1 ? Math.max(t - TIME[j], 1.3) : t - TIME[j])); [0, 1, 2, 3, 4, 5].forEach((j) => { road.draw(j, j < 5 ? seg(t, TIME[j + 1] - 0.5, TIME[j + 1]) : seg(t, 7.95, 8.4)); const p = (((t - 8.3) * 0.9 + j * 0.17) % 1 + 1) % 1, one = j < 5 ? clamp((t - TIME[j + 1] + 0.4) / 0.45) : 0; cars[j](road.point(j, t > 8.3 ? io(p) : one), t > 8.3 ? 1 : one > 0 && one < 1 ? 1 : 0); });
-      name(t, 8.45, 11, 0.022); tag(t, 8.7, 11, 0.007);
+      stops.forEach((run, j) => run(t > 8.35 ? Math.max(t - TIME[j], 1.3) : t - TIME[j])); [0, 1, 2, 3, 4, 5].forEach((j) => { road.draw(j, j < 5 ? seg(t, TIME[j + 1] - 0.5, TIME[j + 1]) : seg(t, 8.2, 8.65)); const p = (((t - 8.55) * 0.9 + j * 0.17) % 1 + 1) % 1, one = j < 5 ? clamp((t - TIME[j + 1] + 0.4) / 0.45) : 0; cars[j](road.point(j, t > 8.55 ? io(p) : one), t > 8.55 ? 1 : one > 0 && one < 1 ? 1 : 0); });
+      name(t, 8.65, 11, 0.022); tag(t, 8.85, 11, 0.007);
     };
   },
   ai(w, h) {
